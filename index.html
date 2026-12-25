@@ -336,6 +336,114 @@
         linear-gradient(180deg, var(--bg-from) 0%, transparent 18%, transparent 82%, var(--bg-to) 100%);
       pointer-events: none;
     }
+
+    /* ========================================================= */
+    /* WHATSAPP STORY / META RECAP PHOTO SLIDESHOW               */
+    /* ========================================================= */
+    @keyframes kenBurnsRecap {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(0, -1.5%, 0); }
+    }
+
+    @keyframes storyCaptionRise {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 4 / 5;
+      max-height: 76vh;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .story-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurnsRecap 5.5s ease-out forwards;
+      will-change: transform;
+    }
+
+    .story-paused .story-slide-img {
+      animation-play-state: paused;
+    }
+
+    .story-caption-anim {
+      animation: storyCaptionRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .story-progress-seg {
+      height: 3.5px;
+      flex: 1;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    .story-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent-text), #ffffff);
+      transition: width 0.08s linear;
+    }
+
+    .story-thumb-active {
+      border-color: var(--accent) !important;
+      transform: scale(1.08);
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    @keyframes storySlideReveal {
+      0% { opacity: 0; transform: scale(1.06) translateX(14px); }
+      100% { opacity: 1; transform: scale(1) translateX(0); }
+    }
+
+    .story-slide-enter {
+      animation: storySlideReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 kenBurnsRecap 5.5s ease-out 0.1s forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px var(--glow), 0 24px 60px rgba(0, 0, 0, 0.55); }
+      50% { box-shadow: 0 0 34px var(--glow), 0 28px 70px rgba(0, 0, 0, 0.65); }
+    }
+
+    .story-shell-glow {
+      animation: pulseGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes modalSplitIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-split-card {
+      animation: modalSplitIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .wish-card-rich {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wish-card-rich:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 20px var(--accent-soft);
+    }
   </style>
 </head>
 <body data-theme="midnight-gold" class="antialiased selection:bg-amber-400/30 selection:text-white">
@@ -475,21 +583,27 @@
               <input id="inputHeadline" type="text" placeholder="Wishing you the brightest year ahead!" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
             <div>
-              <label for="inputLetter" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Personal Birthday Letter</label>
-              <textarea id="inputLetter" rows="4" placeholder="Write something heartfelt that they'll read when the countdown hits zero..." class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-y"></textarea>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="inputLetter" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Personal Birthday Letter (Write as much as you want!)</label>
+                <span id="letterCharCount" class="text-[11px] text-slate-400 font-mono">0 chars</span>
+              </div>
+              <textarea id="inputLetter" rows="7" placeholder="Pour your heart out here... Write memories, gratitude, inside jokes, and all the heartfelt wishes they'll read when the countdown hits zero..." class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-y leading-relaxed"></textarea>
             </div>
           </div>
 
           <!-- Wish Cards -->
           <div class="mt-6 pt-5 border-t border-white/10">
-            <div class="flex items-center justify-between mb-3">
-              <label for="inputNewWish" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Short Wish Cards</label>
+            <div class="flex items-center justify-between mb-2">
+              <label for="inputNewWish" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Heartfelt Wishes Wall (Long or Short Wishes)</label>
               <span class="text-xs text-slate-400" id="wishCountLabel">0 wishes</span>
             </div>
-            <div class="flex gap-2 mb-3">
-              <input id="inputNewWish" type="text" placeholder="Add a short wish (e.g., Endless adventures & laughter!)" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
-              <button id="btnAddWish" type="button" class="glass hover:bg-white/15 px-4 py-2.5 rounded-xl text-sm font-semibold accent-text whitespace-nowrap transition">
-                + Add
+            <p class="text-[11px] text-slate-400 mb-3">
+              Add as many heartfelt wishes, blessings, or favorite memories as you like — they will fill the celebration page as glowing wish cards.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 mb-3">
+              <textarea id="inputNewWish" rows="2" placeholder="Write a heartfelt wish or special memory (press Add to pin it to the Wishes Wall)..." class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-y"></textarea>
+              <button id="btnAddWish" type="button" class="glass hover:bg-white/15 px-5 py-2.5 rounded-xl text-sm font-semibold accent-text whitespace-nowrap transition self-stretch sm:self-end">
+                + Add Wish
               </button>
             </div>
             <div id="creatorWishesList" class="flex flex-col gap-2"></div>
@@ -505,37 +619,26 @@
             <span class="text-xs text-slate-400" id="giftCountLabel">0 gifts</span>
           </div>
           <p class="text-xs text-slate-300 mb-4">
-            Add wrapped gift boxes that burst with confetti when tapped to reveal a surprise message, voucher, or link.
+            Add wrapped gift boxes that the birthday person can tap to unwrap when the timer reaches zero (e.g., dinner voucher, secret note, coupon).
           </p>
-
-          <!-- Add Gift Form -->
-          <div class="bg-slate-900/50 border border-white/10 rounded-xl p-4 space-y-3 mb-4">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="inputGiftEmoji" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Box Style</label>
-                <select id="inputGiftEmoji" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
-                  <option value="🎁">🎁 Classic Gift</option>
-                  <option value="🎀">🎀 Ribbon Box</option>
-                  <option value="💎">💎 Treasure</option>
-                  <option value="🎟️">🎟️ Golden Ticket</option>
-                  <option value="💐">💐 Bouquet</option>
-                  <option value="✈️">✈️ Trip Surprise</option>
-                </select>
-              </div>
-              <div class="sm:col-span-2">
-                <label for="inputGiftTitle" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Gift Title</label>
-                <input id="inputGiftTitle" type="text" placeholder="e.g., Dinner on Me!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
-              </div>
-            </div>
-            <div>
-              <label for="inputGiftMessage" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Hidden Surprise Message / Voucher Code</label>
-              <textarea id="inputGiftMessage" rows="2" placeholder="Redeemable anytime for your favorite restaurant + dessert!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
-            </div>
-            <button id="btnAddGift" type="button" class="w-full sm:w-auto glass hover:bg-white/15 px-4 py-2 rounded-xl text-xs font-semibold accent-text transition">
-              + Add Gift Box
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-3">
+            <select id="inputGiftEmoji" class="sm:col-span-3 bg-slate-900/70 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
+              <option value="🎁">🎁 Gift</option>
+              <option value="💐">💐 Flowers</option>
+              <option value="🍰">🍰 Treat</option>
+              <option value="🎟️">🎟️ Voucher</option>
+              <option value="✈️">✈️ Trip</option>
+              <option value="💎">💎 Special</option>
+              <option value="🎵">🎵 Playlist</option>
+            </select>
+            <input id="inputGiftTitle" type="text" placeholder="Gift title (e.g., Dinner on Me!)" class="sm:col-span-9 bg-slate-900/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="flex gap-2 mb-4">
+            <input id="inputGiftMessage" type="text" placeholder="Surprise message inside the box..." class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <button id="btnAddGift" type="button" class="glass hover:bg-white/15 px-4 py-2.5 rounded-xl text-sm font-semibold accent-text whitespace-nowrap transition">
+              + Wrap Gift
             </button>
           </div>
-
           <div id="creatorGiftsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
       </div>
@@ -584,30 +687,67 @@
         <section class="glass rounded-2xl p-5 sm:p-6">
           <div class="flex items-center justify-between mb-2">
             <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
-              <span>📸</span> 5. Photo Memories &amp; Background
+              <span>📸</span> 5. Photos &amp; Memory Stories
             </h2>
-            <span id="photoStorageBadge" class="text-[11px] text-slate-400">0 / 8 photos</span>
           </div>
           <p class="text-xs text-slate-300 mb-4">
-            Keep your photos inside a dedicated <code class="text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">photos/</code> folder. Only their relative paths (e.g., <code class="text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">photos/photo1.jpg</code>) are encoded in the URL so links stay short and never trigger URI Too Long errors.
+            Keep your photos inside a dedicated <code class="text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">photos/</code> folder. Only relative paths are encoded in the link so URLs stay short.
           </p>
 
-          <!-- Add Photo by Relative Path -->
-          <div class="flex gap-2 mb-3">
-            <input id="inputPhotoPath" type="text" placeholder="photos/photo1.jpg or photo1.jpg" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
-            <button id="btnAddPhotoPath" type="button" class="glass hover:bg-white/15 px-3.5 py-2.5 rounded-xl text-xs font-semibold accent-text whitespace-nowrap transition">
-              + Add Path
-            </button>
+          <!-- 5A. Dedicated Countdown Page Teaser Photos (Max 2) -->
+          <div class="bg-white/[0.04] border border-amber-400/25 rounded-2xl p-4 mb-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider accent-text flex items-center gap-1.5">
+                <span>⏳</span> 5A. Countdown Page Teaser Photos
+              </h3>
+              <span id="teaserPhotoBadge" class="text-[11px] font-mono text-amber-200">0 / 2 photos</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mb-3">
+              Upload up to <strong class="text-white">2 teaser photos</strong> that appear ONLY on the locked countdown page so your main birthday photos remain a total surprise!
+            </p>
+            <div class="flex gap-2 mb-2.5">
+              <input id="inputTeaserPath" type="text" placeholder="photos/teaser1.jpg" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+              <button id="btnAddTeaserPath" type="button" class="glass hover:bg-white/15 px-3 py-2 rounded-xl text-xs font-semibold accent-text whitespace-nowrap transition">
+                + Add
+              </button>
+            </div>
+            <label class="flex items-center justify-center gap-2 border border-dashed border-amber-400/40 hover:border-amber-400 rounded-xl p-2.5 cursor-pointer bg-white/[0.02] hover:bg-white/[0.06] transition mb-3">
+              <span class="text-base">🖼️</span>
+              <span class="text-xs font-semibold text-white">Select 1–2 Teaser Files from <code class="text-amber-300">photos/</code></span>
+              <input id="inputTeaserPhotos" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <div id="creatorTeasersList" class="flex flex-col gap-2"></div>
           </div>
 
-          <label class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-white/20 hover:border-amber-400/70 rounded-xl p-4 cursor-pointer bg-white/[0.02] hover:bg-white/[0.05] transition mb-4">
-            <span class="text-2xl">🖼️</span>
-            <span class="text-xs font-semibold text-white">Or Select Files from Your <code class="text-amber-300">photos/</code> Folder</span>
-            <span class="text-[11px] text-slate-400 text-center">Auto-fills <code class="text-slate-300">photos/filename</code> &amp; previews locally without Base64 encoding</span>
-            <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
-          </label>
+          <!-- 5B. Unlocked Celebration Photos & Stories (Max 8) -->
+          <div class="bg-white/[0.04] border border-white/15 rounded-2xl p-4 mb-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                <span>🎉</span> 5B. Unlocked Celebration Photos &amp; Stories
+              </h3>
+              <span id="photoStorageBadge" class="text-[11px] font-mono text-emerald-200">0 / 8 photos</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mb-3">
+              These <strong class="text-white">8 photos</strong> stay completely hidden until <code class="text-amber-300">00:00:00:00</code>! Add a title and a <strong class="text-white">long heartfelt story</strong> for each photo — clicking any photo in the recap opens it with your full story on the side.
+            </p>
 
-          <div id="creatorPhotosList" class="flex flex-col gap-3 mb-5"></div>
+            <!-- Add Photo by Relative Path -->
+            <div class="flex gap-2 mb-2.5">
+              <input id="inputPhotoPath" type="text" placeholder="photos/photo1.jpg or photo1.jpg" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+              <button id="btnAddPhotoPath" type="button" class="glass hover:bg-white/15 px-3 py-2 rounded-xl text-xs font-semibold accent-text whitespace-nowrap transition">
+                + Add
+              </button>
+            </div>
+
+            <label class="flex flex-col items-center justify-center gap-1.5 border border-dashed border-white/25 hover:border-emerald-400/70 rounded-xl p-3.5 cursor-pointer bg-white/[0.02] hover:bg-white/[0.05] transition mb-3">
+              <span class="text-xl">📸</span>
+              <span class="text-xs font-semibold text-white">Select up to 8 Celebration Files from <code class="text-amber-300">photos/</code></span>
+              <span class="text-[11px] text-slate-400 text-center">Auto-fills <code class="text-slate-300">photos/filename</code> &amp; previews locally</span>
+              <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+
+            <div id="creatorPhotosList" class="flex flex-col gap-3"></div>
+          </div>
 
           <!-- Animated Background Customization Controls -->
           <div class="pt-4 border-t border-white/10 space-y-4">
@@ -743,7 +883,7 @@
   <!-- ========================================================= -->
   <!-- VIEW 3: RECIPIENT CELEBRATION (UNLOCKED STATE)            -->
   <!-- ========================================================= -->
-  <section id="celebrationView" class="relative z-10 min-h-screen pb-24 hidden">
+  <section id="celebrationView" class="relative z-10 min-h-screen hidden pb-24">
     <!-- Subtle Customize / Create Your Own Button -->
     <button id="btnCustomizeFromCelebration" type="button" class="fixed top-4 right-4 z-50 glass hover:bg-white/15 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-1.5">
       <span>✨</span> Customize / Create Your Own
@@ -751,127 +891,247 @@
 
     <!-- Preview Mode Return Pill -->
     <div id="celebrationPreviewBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2 rounded-full flex items-center gap-3 text-xs font-semibold">
-      <span class="text-amber-300">Previewing Unlocked Page</span>
+      <span class="text-emerald-300">Celebration Preview</span>
       <button id="btnExitCelebrationPreview" type="button" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full text-white transition">
         ← Back to Studio
       </button>
     </div>
 
-    <!-- Tap-to-Open Grand Reveal Overlay (Cleanly unlocks Web Audio API) -->
-    <div id="tapToOpenOverlay" class="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-xl flex flex-col items-center justify-center px-6 text-center hidden">
-      <div class="max-w-md w-full glass-strong rounded-3xl p-8 sm:p-10 animate-pop border border-white/20">
-        <div class="text-6xl mb-4 animate-bounce">🎂</div>
-        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-2">It's Finally Time!</p>
+    <!-- Tap-to-Open Overlay (Unlocks Web Audio + Triggers Grand Reveal) -->
+    <div id="tapToOpenOverlay" class="fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center hidden">
+      <div class="max-w-md w-full glass-strong rounded-3xl p-8 sm:p-10 border border-amber-400/35 animate-pop">
+        <div class="text-6xl mb-4">🎉</div>
+        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-2">The Wait Is Over!</p>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
           Happy Birthday, <span id="overlayName" class="accent-text">Friend</span>!
         </h2>
         <p class="text-sm text-slate-300 mb-7">
-          Your countdown has reached zero. Tap below to open your birthday surprise with music &amp; fireworks!
+          Your personalized birthday surprise, memories, wishes, and gifts are ready to unfold with music.
         </p>
         <button id="btnOpenSurprise" type="button" class="accent-btn w-full py-4 rounded-2xl text-base font-bold flex items-center justify-center gap-2">
-          <span>✨</span> Tap to Open Your Birthday Surprise
+          <span>🎁</span> Open My Birthday Surprise
         </button>
       </div>
     </div>
 
-    <!-- Celebration Content Wrapper -->
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-16 sm:space-y-20">
-
-      <!-- 1. Hero Section -->
+    <!-- Main Celebration Content -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-16">
+      <!-- 1. Hero Greeting -->
       <header class="text-center max-w-3xl mx-auto animate-pop">
-        <div id="celAgeBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-bold accent-text mb-5">
+        <div id="celAgeBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold accent-text mb-5">
           <span>🎉</span> Celebrating You Today
         </div>
-        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-5">
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-4">
           Happy Birthday, <span id="celName" class="accent-text">Friend</span>!
         </h1>
-        <p id="celHeadline" class="text-lg sm:text-2xl text-slate-200 font-medium leading-relaxed mb-8">
+        <p id="celHeadline" class="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed mb-8">
           Wishing you the brightest year ahead!
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button id="btnLaunchFireworks" type="button" class="accent-btn px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2">
             <span>🎆</span> Launch Fireworks
           </button>
-          <a href="#giftsSection" id="jumpToGiftsBtn" class="glass hover:bg-white/15 px-6 py-3 rounded-full text-sm font-semibold text-white transition">
-            🎁 Unwrap Presents
+          <a id="jumpToGiftsBtn" href="#giftsSection" class="glass hover:bg-white/15 px-6 py-3 rounded-full text-sm font-semibold text-white transition flex items-center gap-2">
+            <span>🎁</span> Unwrap Presents
           </a>
         </div>
       </header>
 
-      <!-- 2. Photo Memories Gallery -->
+      <!-- 2. Photo Memories Story Recap (WhatsApp Story / Meta Recap Style) -->
       <section id="photosSection" class="hidden">
-        <div class="text-center mb-8">
-          <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Captured Moments</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Photo Memories</h2>
+        <div class="text-center mb-7">
+          <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Interactive Birthday Memory Recap</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Your Story Highlights</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Tap center of photo to read the full story beside it • Swipe or tap edges to switch</p>
         </div>
-        <div id="celPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Story Player Container -->
+        <div id="storyShell" class="story-shell story-shell-glow">
+          <!-- Active Story Photo -->
+          <img id="storyImg" src="" alt="Birthday memory story" class="story-slide-img" />
+
+          <!-- Top & Bottom Cinematic Readability Gradients -->
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-950/85 via-slate-950/40 to-transparent z-10"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-transparent z-10"></div>
+
+          <!-- Top Segmented Progress Bars -->
+          <div id="storyProgressBars" class="absolute top-3.5 inset-x-3.5 z-20 flex items-center gap-1.5"></div>
+
+          <!-- Story Header Bar -->
+          <div class="absolute top-7 inset-x-3.5 z-20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center text-sm shrink-0">
+                ✨
+              </div>
+              <div class="min-w-0 text-left">
+                <p id="storyHeaderTitle" class="text-xs font-bold text-white truncate">Birthday Recap</p>
+                <p id="storyCounterText" class="text-[11px] text-slate-200/80 font-medium">1 of 1</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnStoryPlayPause" type="button" aria-label="Pause or play story" class="w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 border border-white/20 backdrop-blur-md flex items-center justify-center text-xs text-white transition">
+                ⏸
+              </button>
+              <button id="btnStoryExpand" type="button" aria-label="Open photo and full story" class="w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/80 border border-white/20 backdrop-blur-md flex items-center justify-center text-xs text-white transition">
+                📖
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Tap Zones (Left = Previous, Center = Open Full Story Reader, Right = Next) -->
+          <div id="storyTapPrev" class="absolute inset-y-16 left-0 w-1/4 z-15 cursor-pointer" title="Previous photo"></div>
+          <div id="storyTapOpen" class="absolute inset-y-16 left-1/4 w-1/2 z-15 cursor-pointer" title="Click to open photo &amp; read full story"></div>
+          <div id="storyTapNext" class="absolute inset-y-16 right-0 w-1/4 z-15 cursor-pointer" title="Next photo"></div>
+
+          <!-- Desktop / Accessible Prev & Next Arrow Buttons -->
+          <button id="btnStoryPrev" type="button" aria-label="Previous memory" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-sm transition">
+            ‹
+          </button>
+          <button id="btnStoryNext" type="button" aria-label="Next memory" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-sm transition">
+            ›
+          </button>
+
+          <!-- Bottom Caption Overlay + Read Full Story Button -->
+          <div class="absolute bottom-5 inset-x-5 z-20 text-left">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="storyIndexBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] font-bold uppercase tracking-wider accent-text">
+                Memory #1
+              </span>
+              <button id="btnStoryReadFull" type="button" class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 backdrop-blur-md text-[11px] font-bold text-amber-200 transition flex items-center gap-1.5">
+                <span>📖</span> Read Full Story
+              </button>
+            </div>
+            <p id="storyCaption" class="pointer-events-none text-base sm:text-lg font-semibold text-white leading-snug drop-shadow"></p>
+            <p id="storyTeaserSnippet" class="pointer-events-none text-xs text-slate-300/90 mt-1 line-clamp-2"></p>
+          </div>
+        </div>
+
+        <!-- Mini Thumbnail Strip to Jump Directly to Any Memory -->
+        <div id="storyThumbStrip" class="mt-5 flex items-center justify-center gap-2.5 flex-wrap max-w-xl mx-auto"></div>
       </section>
 
       <!-- 3. Interactive Presents Section -->
       <section id="giftsSection" class="hidden">
         <div class="text-center mb-8">
           <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Tap Each Box to Unwrap</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Your Birthday Presents</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Your Birthday Presents 🎁</h2>
         </div>
         <div id="celGiftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 4. Heartfelt Letter & Wish Cards -->
-      <section id="wishesSection">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Personal Letter -->
-          <div id="celLetterCard" class="lg:col-span-7 glass rounded-3xl p-6 sm:p-9 relative overflow-hidden">
-            <div class="text-3xl mb-3">💌</div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">A Birthday Note For You</h2>
-            <p id="celLetterBody" class="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
-            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs uppercase tracking-widest text-slate-400">With Love,</span>
-              <span id="celSenderName" class="font-display text-xl italic accent-text font-semibold"></span>
+      <!-- 4. Heartfelt Letter & Expanded Wishes Wall -->
+      <section id="wishesSection" class="space-y-12">
+        <!-- Grand Personal Birthday Letter (Spacious Full-Width Reading Card) -->
+        <div id="celLetterCard" class="glass rounded-3xl p-7 sm:p-11 relative overflow-hidden border border-white/20">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-3xl sm:text-4xl">💌</span>
+            <div>
+              <p class="text-[11px] uppercase tracking-widest accent-text font-bold">From the Heart</p>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">A Birthday Letter For You</h2>
             </div>
           </div>
-
-          <!-- Wish Cards -->
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <h3 class="font-display text-xl font-bold text-white px-1">Birthday Wishes ✨</h3>
-            <div id="celWishesGrid" class="flex flex-col gap-3"></div>
+          <div class="bg-slate-950/35 border border-white/10 rounded-2xl p-5 sm:p-8 mt-4">
+            <p id="celLetterBody" class="text-slate-100 text-sm sm:text-lg leading-relaxed sm:leading-loose whitespace-pre-line font-normal"></p>
           </div>
+          <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs uppercase tracking-widest text-slate-400">Always &amp; Forever,</span>
+            <span id="celSenderName" class="font-display text-2xl italic accent-text font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- Expanded Wall of Heartfelt Wishes -->
+        <div>
+          <div class="text-center mb-8">
+            <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Filled With Love &amp; Blessings</p>
+            <h3 class="font-display text-3xl sm:text-4xl font-bold text-white">Heartfelt Birthday Wishes ✨</h3>
+          </div>
+          <div id="celWishesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
       </section>
 
-      <!-- 5. Interactive Mini Birthday Cake -->
-      <section class="glass rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto">
-        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-2">Make a Wish!</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Blow Out Your Candles</h2>
+      <!-- 5. Interactive Birthday Cake -->
+      <section class="glass rounded-3xl p-8 sm:p-10 text-center max-w-2xl mx-auto">
+        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Make a Birthday Wish</p>
+        <h2 class="font-display text-3xl font-bold text-white mb-2">Blow Out the Candles! 🎂</h2>
         <p id="cakePromptText" class="text-xs sm:text-sm text-slate-300 mb-6">Tap the candles below to blow them out</p>
 
-        <!-- Interactive SVG Cake -->
-        <div id="interactiveCake" class="inline-block cursor-pointer select-none group" role="button" tabindex="0" aria-label="Blow out birthday candles">
-          <svg viewBox="0 0 220 180" class="w-52 h-44 mx-auto drop-shadow-2xl transition-transform group-hover:scale-105">
+        <div id="interactiveCake" role="button" tabindex="0" aria-label="Blow out birthday candles" class="inline-block cursor-pointer select-none hover:scale-105 transition">
+          <svg viewBox="0 0 220 180" class="w-48 sm:w-56 h-auto mx-auto drop-shadow-2xl">
             <!-- Candles -->
             <g id="cakeCandles">
-              <!-- Candle 1 -->
-              <rect x="68" y="48" width="10" height="34" rx="3" fill="#fde68a" />
-              <path class="candle-flame" d="M73 24 C78 33 80 40 73 45 C66 40 68 33 73 24 Z" fill="#f59e0b" />
-              <path class="candle-flame" d="M73 31 C76 36 76 41 73 44 C70 41 70 36 73 31 Z" fill="#fef08a" />
-              <!-- Candle 2 -->
-              <rect x="105" y="40" width="10" height="42" rx="3" fill="#fda4af" />
-              <path class="candle-flame" d="M110 16 C115 25 117 32 110 37 C103 32 105 25 110 16 Z" fill="#f59e0b" />
-              <path class="candle-flame" d="M110 23 C113 28 113 33 110 36 C107 33 107 28 110 23 Z" fill="#fef08a" />
-              <!-- Candle 3 -->
-              <rect x="142" y="48" width="10" height="34" rx="3" fill="#c4b5fd" />
-              <path class="candle-flame" d="M147 24 C152 33 154 40 147 45 C140 40 142 33 147 24 Z" fill="#f59e0b" />
-              <path class="candle-flame" d="M147 31 C150 36 150 41 147 44 C144 41 144 36 147 31 Z" fill="#fef08a" />
+              <rect x="68" y="36" width="10" height="34" rx="3" fill="#fde68a" />
+              <rect x="105" y="30" width="10" height="40" rx="3" fill="#fda4af" />
+              <rect x="142" y="36" width="10" height="34" rx="3" fill="#c4b5fd" />
+              <!-- Flames -->
+              <path class="candle-flame" d="M73 16 C78 24 78 32 73 35 C68 32 68 24 73 16 Z" fill="#fbbf24" />
+              <path class="candle-flame" d="M110 10 C115 18 115 26 110 29 C105 26 105 18 110 10 Z" fill="#fb923c" />
+              <path class="candle-flame" d="M147 16 C152 24 152 32 147 35 C142 32 142 24 147 16 Z" fill="#fbbf24" />
             </g>
-            <!-- Cake Top Frosting -->
-            <rect x="42" y="80" width="136" height="24" rx="12" fill="#f472b6" />
+            <!-- Frosting Top -->
+            <rect x="42" y="68" width="136" height="28" rx="12" fill="#f472b6" />
             <!-- Cake Body -->
-            <rect x="46" y="96" width="128" height="54" rx="10" fill="#fce7f3" />
-            <!-- Frosting Drips -->
-            <path d="M46 96 Q58 112 70 96 Q84 114 98 96 Q112 112 126 96 Q140 114 154 96 Q164 110 174 96 L174 88 L46 88 Z" fill="#f472b6" />
-            <!-- Cake Plate -->
-            <ellipse cx="110" cy="154" rx="84" ry="12" fill="#cbd5e1" opacity="0.85" />
+            <rect x="46" y="88" width="128" height="60" rx="10" fill="#fef3c7" />
+            <path d="M46 114 Q78 124 110 114 T174 114" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" />
+            <!-- Plate -->
+            <ellipse cx="110" cy="154" rx="84" ry="12" fill="rgba(255,255,255,0.22)" />
           </svg>
         </div>
+
+        <div class="mt-4">
+          <button id="btnRelightCandles" type="button" class="hidden glass hover:bg-white/15 px-4 py-2 rounded-full text-xs font-semibold accent-text transition">
+            🔥 Relight Candles
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer CTA -->
+      <footer class="text-center pt-6">
+        <a id="createOwnLink" href="?" class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white transition">
+          <span>✨</span> Want to create a birthday surprise for someone else? Open Creator Studio
+        </a>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Split-View Photo & Heartfelt Story Reader Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-[85] bg-slate-950/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 hidden">
+    <button id="btnCloseLightbox" type="button" aria-label="Close story reader" class="fixed top-4 right-4 z-[90] glass-strong w-11 h-11 rounded-full flex items-center justify-center text-white text-xl hover:bg-white/20 transition">
+      ✕
+    </button>
+
+    <div class="modal-split-card glass-strong w-full max-w-5xl max-h-[90vh] rounded-3xl overflow-hidden border border-white/20 grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+      <!-- Left Side: Photo Stage with Prev/Next Navigation -->
+      <div class="lg:col-span-6 relative bg-slate-950/90 flex items-center justify-center min-h-[260px] max-h-[45vh] lg:max-h-[90vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="Birthday memory" class="w-full h-full object-contain max-h-[45vh] lg:max-h-[88vh]" />
+        <button id="btnModalPrev" type="button" aria-label="Previous memory" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/65 hover:bg-slate-950/90 border border-white/20 flex items-center justify-center text-white text-lg transition">
+          ‹
+        </button>
+        <button id="btnModalNext" type="button" aria-label="Next memory" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/65 hover:bg-slate-950/90 border border-white/20 flex items-center justify-center text-white text-lg transition">
+          ›
+        </button>
+      </div>
+
+      <!-- Right Side: Spacious Scrollable Story Writing/Reading Panel -->
+      <div class="lg:col-span-6 flex flex-col max-h-[45vh] lg:max-h-[90vh] bg-slate-900/70">
+        <div class="p-6 sm:p-8 border-b border-white/10 shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="lightboxMemoryBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[11px] font-bold uppercase tracking-wider accent-text">
+              Memory #1
+            </span>
+            <span id="lightboxCounter" class="text-xs text-slate-400 font-mono">1 / 1</span>
+          </div>
+          <h3 id="lightboxCaption" class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug"></h3>
+        </div>
+        <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+          <p id="lightboxStoryBody" class="text-slate-200 text-sm sm:text-base leading-relaxed sm:leading-loose whitespace-pre-line"></p>
+        </div>
+        <div class="px-6 sm:px-8 py-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 shrink-0">
+          <span>✨ Cherished Birthday Memory</span>
+          <span id="lightboxSenderSign" class="font-display italic accent-text text-base"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
         <div class="mt-4">
           <button id="btnRelightCandles" type="button" class="hidden glass hover:bg-white/15 px-4 py-2 rounded-full text-xs font-semibold accent-text transition">
@@ -1031,6 +1291,15 @@
       if (Array.isArray(payload.gifts) && payload.gifts.length > 0) {
         params.set('gifts', toBase64Url(JSON.stringify(payload.gifts)));
       }
+      if (Array.isArray(payload.teaserPhotos) && payload.teaserPhotos.length > 0) {
+        const teaserPaths = payload.teaserPhotos
+          .map((p) => normalizePhotoPath(typeof p === 'string' ? p : p.path))
+          .filter(Boolean)
+          .slice(0, 2);
+        if (teaserPaths.length > 0) {
+          params.set('teasers', teaserPaths.join(','));
+        }
+      }
       if (Array.isArray(payload.photos) && payload.photos.length > 0) {
         // Encode ONLY relative file paths (no Base64 image data) to keep URLs short
         const paths = payload.photos
@@ -1041,6 +1310,10 @@
           const captions = payload.photos.map((p) => (typeof p === 'string' ? '' : (p.caption || '').trim()));
           if (captions.some(Boolean)) {
             params.set('captions', toBase64Url(JSON.stringify(captions)));
+          }
+          const stories = payload.photos.map((p) => (typeof p === 'string' ? '' : (p.story || '').trim()));
+          if (stories.some(Boolean)) {
+            params.set('stories', toBase64Url(JSON.stringify(stories)));
           }
         }
       }
@@ -1073,8 +1346,18 @@
         musicTone: ['musicbox', 'piano', 'chimes'].includes(params.get('tone')) ? params.get('tone') : 'musicbox',
         wishes: params.has('wishes') ? (tryDecodeArray(params.get('wishes')) || []) : [],
         gifts: params.has('gifts') ? (tryDecodeArray(params.get('gifts')) || []) : [],
+        teaserPhotos: [],
         photos: []
       };
+
+      if (params.has('teasers')) {
+        const rawTeasers = params.get('teasers') || '';
+        decoded.teaserPhotos = rawTeasers
+          .split(',')
+          .map((seg) => ({ path: normalizePhotoPath(seg) }))
+          .filter((p) => p && p.path && !p.path.startsWith('data:'))
+          .slice(0, 2);
+      }
 
       if (params.has('photos')) {
         const rawPhotos = params.get('photos') || '';
@@ -1084,20 +1367,22 @@
         if (arr) {
           parsedPhotos = arr
             .map((item) => {
-              if (typeof item === 'string') return { path: normalizePhotoPath(item), caption: '' };
+              if (typeof item === 'string') return { path: normalizePhotoPath(item), caption: '', story: '' };
               if (item && typeof item === 'object' && item.path) {
-                return { path: normalizePhotoPath(item.path), caption: item.caption || '' };
+                return { path: normalizePhotoPath(item.path), caption: item.caption || '', story: item.story || '' };
               }
               return null;
             })
             .filter((p) => p && p.path && !p.path.startsWith('data:'));
         } else {
           const captions = params.has('captions') ? (tryDecodeArray(params.get('captions')) || []) : [];
+          const stories = params.has('stories') ? (tryDecodeArray(params.get('stories')) || []) : [];
           parsedPhotos = rawPhotos
             .split(',')
             .map((segment, idx) => ({
               path: normalizePhotoPath(segment),
-              caption: typeof captions[idx] === 'string' ? captions[idx] : ''
+              caption: typeof captions[idx] === 'string' ? captions[idx] : '',
+              story: typeof stories[idx] === 'string' ? stories[idx] : ''
             }))
             .filter((p) => p && p.path && !p.path.startsWith('data:'));
         }
@@ -1126,7 +1411,8 @@
         { emoji: '🎁', title: 'Dinner on Me!', message: 'Redeemable anytime for your favorite restaurant + dessert of your choice!' },
         { emoji: '🎟️', title: 'Movie Night Pass', message: 'You pick the movie, I bring all the snacks and popcorn.' }
       ],
-      photos: [], // { path: 'photos/photo1.jpg', caption: '', previewUrl?: 'blob:...' }
+      teaserPhotos: [], // Max 2 dedicated Countdown front-page teaser photos
+      photos: [], // Max 8 unlocked celebration photos: { path, caption, story, previewUrl? }
       bgOpacity: 42,
       bgSpeed: 'medium',
       bgStyle: 'polaroid',
@@ -1166,6 +1452,7 @@
       if (viewName !== 'celebration') {
         musicPlayer.stop();
         stopBalloons();
+        storyPlayer.pause();
         const floatBtn = el('floatingMusicBtn');
         if (floatBtn) floatBtn.classList.add('hidden');
         const overlay = el('tapToOpenOverlay');
@@ -1235,7 +1522,7 @@
     // =========================================================================
     // 5. STITCHED MULTI-PHOTO ANIMATED SCROLL-DOWN BACKGROUND
     // =========================================================================
-    function renderPhotoBackground(data) {
+    function renderPhotoBackground(data, { teaserMode = false } = {}) {
       const lanesContainer = el('photoBgLanes');
       if (!lanesContainer) return;
 
@@ -1248,7 +1535,13 @@
       lanesContainer.className = styleClass;
       lanesContainer.innerHTML = '';
 
-      const photos = Array.isArray(data.photos) ? data.photos.filter(Boolean) : [];
+      const teaserList = Array.isArray(data.teaserPhotos) ? data.teaserPhotos.filter(Boolean).slice(0, 2) : [];
+      const celebrationList = Array.isArray(data.photos) ? data.photos.filter(Boolean) : [];
+      // On Countdown front page: ONLY show the dedicated 1–2 teaser photos (never leak the 8 celebration photos!)
+      // On Celebration page: show all 8 unlocked celebration photos (fallback to teaser if none uploaded)
+      const photos = teaserMode
+        ? teaserList
+        : (celebrationList.length > 0 ? celebrationList : teaserList);
       const placeholderIcons = ['🎂', '✨', '🎈', '📸', '🎁', '💖', '🎉', '🌟'];
       const laneCount = 4;
       const tilesPerHalf = 5;
@@ -1564,30 +1857,87 @@
     // =========================================================================
     // 9. RELATIVE PHOTO PATH HELPER (NO BASE64 IMAGE ENCODING)
     // =========================================================================
-    function addPhotoByPath(rawPath, caption = '', previewUrl = '') {
+    function addTeaserPhotoByPath(rawPath, previewUrl = '') {
+      const normalized = normalizePhotoPath(rawPath);
+      if (!normalized) return false;
+      if (!Array.isArray(state.teaserPhotos)) state.teaserPhotos = [];
+      if (state.teaserPhotos.length >= 2) {
+        showToast('Maximum of 2 teaser photos allowed for the countdown page.', 'error');
+        return false;
+      }
+      state.teaserPhotos.push({ path: normalized, previewUrl });
+      return true;
+    }
+
+    function addPhotoByPath(rawPath, caption = '', story = '', previewUrl = '') {
       const normalized = normalizePhotoPath(rawPath);
       if (!normalized) return false;
       if (state.photos.length >= 8) {
-        showToast('Maximum of 8 photos reached.', 'error');
+        showToast('Maximum of 8 celebration photos reached.', 'error');
         return false;
       }
-      state.photos.push({ path: normalized, caption, previewUrl });
+      state.photos.push({ path: normalized, caption, story, previewUrl });
       return true;
     }
 
     // =========================================================================
     // 10. CREATOR STUDIO UI RENDERING & BINDINGS
     // =========================================================================
+    function renderCreatorTeasers() {
+      const list = el('creatorTeasersList');
+      const badge = el('teaserPhotoBadge');
+      if (!list) return;
+      const teasers = Array.isArray(state.teaserPhotos) ? state.teaserPhotos : [];
+      if (badge) badge.textContent = `${teasers.length} / 2 photos`;
+      list.innerHTML = '';
+      teasers.forEach((photo, idx) => {
+        const src = getPhotoSrc(photo);
+        const fallback = getPhotoFallbackUrl(photo.path);
+        const row = document.createElement('div');
+        row.className = 'bg-slate-900/60 border border-amber-400/20 rounded-xl p-2 flex items-center gap-2.5';
+        row.innerHTML = `
+          <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="Teaser ${idx + 1}" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-white/15 bg-slate-900" />
+          <input type="text" value="${escapeAttr(photo.path || '')}" data-teaser-path="${idx}" placeholder="photos/teaser1.jpg" class="flex-1 min-w-0 bg-slate-900/80 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="button" data-teaser-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1 shrink-0">✕</button>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-teaser-path]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const idx = Number(inp.dataset.teaserPath);
+          const normalized = normalizePhotoPath(inp.value);
+          state.teaserPhotos[idx].path = normalized;
+          state.teaserPhotos[idx].previewUrl = '';
+          inp.value = normalized;
+          renderCreatorTeasers();
+          renderPhotoBackground(state);
+        });
+      });
+      list.querySelectorAll('[data-teaser-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.teaserDel);
+          const removed = state.teaserPhotos[idx];
+          if (removed && removed.previewUrl && removed.previewUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(removed.previewUrl);
+          }
+          state.teaserPhotos.splice(idx, 1);
+          renderCreatorTeasers();
+          renderPhotoBackground(state);
+        });
+      });
+    }
+
     function renderCreatorWishes() {
       const list = el('creatorWishesList');
       el('wishCountLabel').textContent = `${state.wishes.length} wish${state.wishes.length === 1 ? '' : 'es'}`;
       list.innerHTML = '';
       state.wishes.forEach((wish, idx) => {
         const item = document.createElement('div');
-        item.className = 'flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-200';
+        item.className = 'flex items-start justify-between gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-200';
         item.innerHTML = `
-          <span class="flex-1">${escapeHtml(wish)}</span>
-          <button type="button" data-wish-del="${idx}" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-0.5">✕</button>
+          <span class="flex-1 whitespace-pre-line leading-relaxed">${escapeHtml(wish)}</span>
+          <button type="button" data-wish-del="${idx}" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-0.5 shrink-0">✕</button>
         `;
         list.appendChild(item);
       });
@@ -1634,16 +1984,17 @@
         const src = getPhotoSrc(photo);
         const fallback = getPhotoFallbackUrl(photo.path);
         const row = document.createElement('div');
-        row.className = 'bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3';
+        row.className = 'bg-slate-900/55 border border-white/12 rounded-xl p-3 flex flex-col gap-2.5';
         row.innerHTML = `
-          <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="Memory ${idx + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-white/15 bg-slate-900" />
-          <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-            <input type="text" value="${escapeAttr(photo.path || '')}" data-photo-path="${idx}" placeholder="photos/photo1.jpg" class="w-full bg-slate-900/80 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-            <input type="text" value="${escapeAttr(photo.caption || '')}" data-photo-cap="${idx}" placeholder="Add a caption..." class="w-full bg-slate-900/70 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <div class="flex items-center gap-3">
+            <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="Memory ${idx + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-white/15 bg-slate-900" />
+            <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+              <input type="text" value="${escapeAttr(photo.path || '')}" data-photo-path="${idx}" placeholder="photos/photo1.jpg" class="w-full bg-slate-900/80 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <input type="text" value="${escapeAttr(photo.caption || '')}" data-photo-cap="${idx}" placeholder="Photo title / short caption..." class="w-full bg-slate-900/70 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <button type="button" data-photo-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1 self-start shrink-0">✕</button>
           </div>
-          <div class="flex flex-col gap-1 shrink-0">
-            <button type="button" data-photo-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1">✕</button>
-          </div>
+          <textarea rows="3" data-photo-story="${idx}" placeholder="Write the full heartfelt story or memory behind this photo (opens in a big reading panel when clicked in the Story Recap)..." class="w-full bg-slate-950/65 border border-white/10 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400 resize-y leading-relaxed">${escapeHtml(photo.story || '')}</textarea>
         `;
         list.appendChild(row);
       });
@@ -1662,6 +2013,11 @@
       list.querySelectorAll('[data-photo-cap]').forEach((inp) => {
         inp.addEventListener('input', () => {
           state.photos[Number(inp.dataset.photoCap)].caption = inp.value;
+        });
+      });
+      list.querySelectorAll('[data-photo-story]').forEach((ta) => {
+        ta.addEventListener('input', () => {
+          state.photos[Number(ta.dataset.photoStory)].story = ta.value;
         });
       });
       list.querySelectorAll('[data-photo-del]').forEach((btn) => {
@@ -1690,6 +2046,8 @@
       el('inputShowAge').checked = state.showAge !== false;
       el('inputHeadline').value = state.headline || '';
       el('inputLetter').value = state.letter || '';
+      const charCount = el('letterCharCount');
+      if (charCount) charCount.textContent = `${(state.letter || '').length} chars`;
       el('inputBgOpacity').value = state.bgOpacity ?? 42;
       el('bgOpacityVal').textContent = `${state.bgOpacity ?? 42}%`;
       el('inputBgSpeed').value = state.bgSpeed || 'medium';
@@ -1701,6 +2059,7 @@
       updateDobPreview();
       renderCreatorWishes();
       renderCreatorGifts();
+      renderCreatorTeasers();
       renderCreatorPhotos();
       renderPhotoBackground(state);
     }
@@ -1723,6 +2082,10 @@
     function bindCreatorEvents() {
       el('inputDob').addEventListener('change', updateDobPreview);
       el('inputDob').addEventListener('input', updateDobPreview);
+      el('inputLetter').addEventListener('input', (e) => {
+        const counter = el('letterCharCount');
+        if (counter) counter.textContent = `${e.target.value.length} chars`;
+      });
 
       // Theme selection
       document.querySelectorAll('.theme-card').forEach((card) => {
@@ -1754,32 +2117,75 @@
         state.wishes.push(val);
         el('inputNewWish').value = '';
         renderCreatorWishes();
+        showToast('Heartfelt wish pinned to the Wishes Wall!', 'success');
       };
       el('btnAddWish').addEventListener('click', handleAddWish);
-      el('inputNewWish').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          handleAddWish();
-        }
-      });
 
       // Add Gift
       el('btnAddGift').addEventListener('click', () => {
-        const emoji = el('inputGiftEmoji').value;
+        const emoji = el('inputGiftEmoji').value || '🎁';
         const title = el('inputGiftTitle').value.trim();
         const message = el('inputGiftMessage').value.trim();
-        if (!title || !message) {
-          showToast('Please enter both a gift title and surprise message.', 'error');
+        if (!title) {
+          showToast('Please enter a gift title.', 'error');
           return;
         }
-        state.gifts.push({ emoji, title, message });
+        state.gifts.push({
+          emoji,
+          title,
+          message: message || 'A special birthday surprise just for you!'
+        });
         el('inputGiftTitle').value = '';
         el('inputGiftMessage').value = '';
         renderCreatorGifts();
-        showToast('Gift box added!', 'success');
+        showToast('Gift wrapped and added!', 'success');
       });
 
-      // Add Photo by Relative Path
+      // Add Countdown Teaser Photo by Path (Max 2)
+      const handleAddTeaserPath = () => {
+        const val = el('inputTeaserPath').value.trim();
+        if (!val) return;
+        if (addTeaserPhotoByPath(val)) {
+          el('inputTeaserPath').value = '';
+          renderCreatorTeasers();
+          renderPhotoBackground(state);
+          showToast(`Added countdown teaser: ${normalizePhotoPath(val)}`, 'success');
+        }
+      };
+      el('btnAddTeaserPath').addEventListener('click', handleAddTeaserPath);
+      el('inputTeaserPath').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddTeaserPath();
+        }
+      });
+
+      // Select Local Teaser Photos (Max 2)
+      el('inputTeaserPhotos').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        if (!Array.isArray(state.teaserPhotos)) state.teaserPhotos = [];
+        const remaining = 2 - state.teaserPhotos.length;
+        if (remaining <= 0) {
+          showToast('Maximum of 2 teaser photos already added.', 'error');
+          e.target.value = '';
+          return;
+        }
+        const toProcess = files.slice(0, remaining);
+        let addedCount = 0;
+        for (const file of toProcess) {
+          const previewUrl = URL.createObjectURL(file);
+          if (addTeaserPhotoByPath(`photos/${file.name}`, previewUrl)) {
+            addedCount++;
+          }
+        }
+        renderCreatorTeasers();
+        renderPhotoBackground(state);
+        showToast(`Linked ${addedCount} countdown teaser photo${addedCount > 1 ? 's' : ''}!`, 'success');
+        e.target.value = '';
+      });
+
+      // Add Celebration Photo by Relative Path (Max 8)
       const handleAddPhotoPath = () => {
         const val = el('inputPhotoPath').value.trim();
         if (!val) return;
@@ -1798,13 +2204,13 @@
         }
       });
 
-      // Select Local Photos (Auto-fill photos/<filename> + Local Blob Preview, No Base64)
+      // Select Local Celebration Photos (Max 8, Auto-fill photos/<filename> + Local Blob Preview)
       el('inputPhotos').addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
         const remaining = 8 - state.photos.length;
         if (remaining <= 0) {
-          showToast('Maximum of 8 photos reached.', 'error');
+          showToast('Maximum of 8 celebration photos reached.', 'error');
           e.target.value = '';
           return;
         }
@@ -1812,13 +2218,13 @@
         let addedCount = 0;
         for (const file of toProcess) {
           const previewUrl = URL.createObjectURL(file);
-          if (addPhotoByPath(`photos/${file.name}`, '', previewUrl)) {
+          if (addPhotoByPath(`photos/${file.name}`, '', '', previewUrl)) {
             addedCount++;
           }
         }
         renderCreatorPhotos();
         renderPhotoBackground(state);
-        showToast(`Linked ${addedCount} photo path${addedCount > 1 ? 's' : ''} (make sure they are in your photos/ folder).`, 'success');
+        showToast(`Linked ${addedCount} celebration photo path${addedCount > 1 ? 's' : ''} (make sure they are in your photos/ folder).`, 'success');
         e.target.value = '';
       });
 
@@ -1911,7 +2317,7 @@
     function startCountdownView(data, { isPreview = false, testSeconds = null } = {}) {
       currentRecipientData = data;
       applyTheme(data.theme);
-      renderPhotoBackground(data);
+      renderPhotoBackground(data, { teaserMode: true });
       showView('countdown');
 
       el('countdownPreviewBar').classList.toggle('hidden', !isPreview);
@@ -1962,23 +2368,263 @@
     }
 
     // =========================================================================
-    // 12. RECIPIENT CELEBRATION VIEW (UNLOCKED)
+    // 12. RECIPIENT CELEBRATION VIEW (UNLOCKED) & STORY RECAP PLAYER
     // =========================================================================
-    function openLightbox(src, caption) {
-      el('lightboxImg').src = src;
-      el('lightboxCaption').textContent = caption || '';
+    let wasStoryPlayingBeforeLightbox = false;
+
+    const storyPlayer = (() => {
+      let slides = [];
+      let currentIdx = 0;
+      let isPlaying = false;
+      let elapsedMs = 0;
+      let lastTickTime = 0;
+      let rafId = null;
+      const SLIDE_DURATION = 4800; // 4.8s per story slide
+
+      function renderProgressBars() {
+        const barWrap = el('storyProgressBars');
+        if (!barWrap) return;
+        barWrap.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const seg = document.createElement('div');
+          seg.className = 'story-progress-seg';
+          const fill = document.createElement('div');
+          fill.className = 'story-progress-fill';
+          fill.id = `storyFill_${idx}`;
+          seg.appendChild(fill);
+          barWrap.appendChild(seg);
+        });
+      }
+
+      function updateProgressBars() {
+        slides.forEach((_, idx) => {
+          const fill = el(`storyFill_${idx}`);
+          if (!fill) return;
+          if (idx < currentIdx) {
+            fill.style.width = '100%';
+          } else if (idx > currentIdx) {
+            fill.style.width = '0%';
+          } else {
+            const pct = Math.min(100, (elapsedMs / SLIDE_DURATION) * 100);
+            fill.style.width = `${pct.toFixed(1)}%`;
+          }
+        });
+      }
+
+      function renderThumbs() {
+        const strip = el('storyThumbStrip');
+        if (!strip) return;
+        strip.innerHTML = '';
+        if (slides.length <= 1) return;
+        slides.forEach((p, idx) => {
+          const src = getPhotoSrc(p);
+          const fallback = getPhotoFallbackUrl(p.path);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.storyThumb = String(idx);
+          btn.className = 'w-12 h-14 rounded-xl overflow-hidden border-2 border-white/20 bg-slate-900 transition duration-200 hover:border-white/60 shrink-0';
+          btn.innerHTML = `<img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="Memory ${idx + 1}" class="w-full h-full object-cover" />`;
+          btn.addEventListener('click', () => goTo(idx));
+          strip.appendChild(btn);
+        });
+      }
+
+      function updateActiveThumb() {
+        document.querySelectorAll('[data-story-thumb]').forEach((btn) => {
+          const active = Number(btn.dataset.storyThumb) === currentIdx;
+          btn.classList.toggle('story-thumb-active', active);
+          btn.classList.toggle('opacity-60', !active);
+        });
+      }
+
+      function renderCurrentSlide() {
+        if (!slides.length) return;
+        const p = slides[currentIdx];
+        const src = getPhotoSrc(p);
+        const fallback = getPhotoFallbackUrl(p.path);
+        const img = el('storyImg');
+        const cap = el('storyCaption');
+        const snippet = el('storyTeaserSnippet');
+        const badge = el('storyIndexBadge');
+        const counter = el('storyCounterText');
+
+        if (img) {
+          // Restart smooth slide-reveal + Ken Burns zoom on each transition
+          img.classList.remove('story-slide-enter');
+          img.offsetHeight; // force reflow
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = fallback;
+          };
+          img.src = src;
+          img.alt = p.caption || `Birthday memory ${currentIdx + 1}`;
+          img.classList.add('story-slide-enter');
+        }
+
+        if (badge) badge.textContent = `Memory #${currentIdx + 1}`;
+        if (counter) counter.textContent = `${currentIdx + 1} of ${slides.length}`;
+        if (cap) {
+          cap.classList.remove('story-caption-anim');
+          cap.offsetHeight;
+          cap.textContent = p.caption || `Special Birthday Moment #${currentIdx + 1}`;
+          cap.classList.add('story-caption-anim');
+        }
+        if (snippet) {
+          const storyText = (p.story || '').trim();
+          snippet.textContent = storyText ? storyText : 'Tap the photo to open it in full view with its memory note ✨';
+        }
+
+        updateActiveThumb();
+        updateProgressBars();
+      }
+
+      function updatePlayUI() {
+        const btn = el('btnStoryPlayPause');
+        const shell = el('storyShell');
+        if (btn) btn.textContent = isPlaying ? '⏸' : '▶';
+        if (shell) shell.classList.toggle('story-paused', !isPlaying);
+      }
+
+      function tick(now) {
+        if (!isPlaying) return;
+        if (!lastTickTime) lastTickTime = now;
+        const delta = now - lastTickTime;
+        lastTickTime = now;
+        elapsedMs += delta;
+
+        if (elapsedMs >= SLIDE_DURATION) {
+          elapsedMs = 0;
+          currentIdx = (currentIdx + 1) % slides.length;
+          renderCurrentSlide();
+        } else {
+          updateProgressBars();
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function goTo(index) {
+        if (!slides.length) return;
+        currentIdx = (index + slides.length) % slides.length;
+        elapsedMs = 0;
+        lastTickTime = performance.now();
+        renderCurrentSlide();
+      }
+
+      function play() {
+        if (!slides.length) return;
+        if (isPlaying) return;
+        isPlaying = true;
+        lastTickTime = performance.now();
+        updatePlayUI();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function pause() {
+        isPlaying = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        updatePlayUI();
+      }
+
+      return {
+        init(photos, headerTitle = 'Birthday Recap') {
+          pause();
+          slides = Array.isArray(photos) ? photos.filter(Boolean) : [];
+          currentIdx = 0;
+          elapsedMs = 0;
+          const titleEl = el('storyHeaderTitle');
+          if (titleEl) titleEl.textContent = headerTitle;
+          renderProgressBars();
+          renderThumbs();
+          renderCurrentSlide();
+          updatePlayUI();
+        },
+        play,
+        pause,
+        toggle() {
+          if (isPlaying) pause();
+          else play();
+        },
+        next() {
+          goTo(currentIdx + 1);
+        },
+        prev() {
+          goTo(currentIdx - 1);
+        },
+        isPlaying() {
+          return isPlaying;
+        },
+        getCurrentIndex() {
+          return currentIdx;
+        },
+        getSlides() {
+          return slides;
+        },
+        goTo,
+        getCurrentSlide() {
+          return slides[currentIdx] || null;
+        }
+      };
+    })();
+
+    let modalSlideIndex = 0;
+
+    function renderStoryModalSlide(index) {
+      const slides = storyPlayer.getSlides();
+      if (!slides.length) return;
+      modalSlideIndex = (index + slides.length) % slides.length;
+      const slide = slides[modalSlideIndex];
+      const src = getPhotoSrc(slide);
+      const fallback = getPhotoFallbackUrl(slide.path);
+
+      const img = el('lightboxImg');
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallback;
+      };
+      img.src = src;
+      img.alt = slide.caption || `Birthday memory ${modalSlideIndex + 1}`;
+
+      el('lightboxMemoryBadge').textContent = `Memory #${modalSlideIndex + 1}`;
+      el('lightboxCounter').textContent = `${modalSlideIndex + 1} / ${slides.length}`;
+      el('lightboxCaption').textContent = slide.caption || `Special Birthday Moment #${modalSlideIndex + 1}`;
+      el('lightboxStoryBody').textContent = (slide.story && slide.story.trim())
+        ? slide.story.trim()
+        : `Every picture holds a piece of our favorite moments together. Wishing you the happiest birthday filled with love, laughter, and countless more memories like this one! ✨`;
+      el('lightboxSenderSign').textContent = `— ${(currentRecipientData && currentRecipientData.sender) || 'With Love'}`;
+
+      const showNav = slides.length > 1;
+      el('btnModalPrev').classList.toggle('hidden', !showNav);
+      el('btnModalNext').classList.toggle('hidden', !showNav);
+    }
+
+    function openStoryModal(index = null) {
+      const slides = storyPlayer.getSlides();
+      if (!slides.length) return;
+      wasStoryPlayingBeforeLightbox = storyPlayer.isPlaying();
+      storyPlayer.pause();
+      renderStoryModalSlide(index !== null ? index : storyPlayer.getCurrentIndex());
       el('lightboxModal').classList.remove('hidden');
     }
 
     function closeLightbox() {
       el('lightboxModal').classList.add('hidden');
       el('lightboxImg').src = '';
+      if (storyPlayer.getSlides().length > 0) {
+        storyPlayer.goTo(modalSlideIndex);
+      }
+      if (wasStoryPlayingBeforeLightbox) {
+        wasStoryPlayingBeforeLightbox = false;
+        storyPlayer.play();
+      }
     }
 
     function startCelebrationView(data, { isPreview = false, skipOverlay = false } = {}) {
       currentRecipientData = data;
       applyTheme(data.theme);
-      renderPhotoBackground(data);
+      renderPhotoBackground(data, { teaserMode: false });
       showView('celebration');
       startBalloons();
 
@@ -2001,29 +2647,14 @@
         ageBadge.innerHTML = `<span>🎉</span> Celebrating You Today`;
       }
 
-      // Render Photo Memories Gallery
+      // Initialize WhatsApp Story / Meta Recap Photo Slideshow
       const photosSec = el('photosSection');
-      const photosGrid = el('celPhotosGrid');
-      photosGrid.innerHTML = '';
       if (data.photos && data.photos.length > 0) {
         photosSec.classList.remove('hidden');
-        data.photos.forEach((p, i) => {
-          const src = getPhotoSrc(p);
-          const fallback = getPhotoFallbackUrl(p.path);
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'glass rounded-2xl p-3 text-left group hover:scale-[1.02] transition overflow-hidden';
-          card.innerHTML = `
-            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-3">
-              <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="${escapeAttr(p.caption || 'Birthday memory')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            </div>
-            <p class="text-xs sm:text-sm text-slate-200 font-medium px-1">${escapeHtml(p.caption || `Memory #${i + 1}`)}</p>
-          `;
-          card.addEventListener('click', () => openLightbox(src, p.caption || ''));
-          photosGrid.appendChild(card);
-        });
+        storyPlayer.init(data.photos, `${name}'s Birthday Recap`);
       } else {
         photosSec.classList.add('hidden');
+        storyPlayer.init([]);
       }
 
       // Render Interactive Birthday Presents
@@ -2064,16 +2695,23 @@
         if (jumpBtn) jumpBtn.classList.add('hidden');
       }
 
-      // Render Short Wish Cards
+      // Render Expanded Wall of Heartfelt Wishes
       const wishesGrid = el('celWishesGrid');
       wishesGrid.innerHTML = '';
       const wishes = Array.isArray(data.wishes) && data.wishes.length > 0
         ? data.wishes
         : ['Wishing you a magical year filled with joy and bright moments! ✨'];
-      wishes.forEach((wish) => {
+      const wishIcons = ['🌟', '💖', '✨', '🎉', '🌸', '🥂', '💫', '🎂'];
+      wishes.forEach((wish, idx) => {
         const wCard = document.createElement('div');
-        wCard.className = 'glass rounded-2xl p-4 sm:p-5 text-sm text-slate-100 leading-relaxed flex items-start gap-3';
-        wCard.innerHTML = `<span class="text-lg shrink-0">🌟</span><span>${escapeHtml(wish)}</span>`;
+        wCard.className = 'wish-card-rich glass rounded-2xl p-6 sm:p-7 text-sm sm:text-base text-slate-100 leading-relaxed flex flex-col gap-3 border border-white/15';
+        wCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">${wishIcons[idx % wishIcons.length]}</span>
+            <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Wish #${idx + 1}</span>
+          </div>
+          <p class="whitespace-pre-line leading-relaxed text-slate-100">${escapeHtml(wish)}</p>
+        `;
         wishesGrid.appendChild(wCard);
       });
 
@@ -2083,65 +2721,104 @@
       el('cakePromptText').textContent = 'Tap the candles below to blow them out';
       el('btnRelightCandles').classList.add('hidden');
 
-      // Show Floating Music Button & Tap-to-Open Overlay
-      const floatBtn = el('floatingMusicBtn');
+      // Show Tap-to-Open Overlay (unlocks Web Audio & triggers reveal) or jump straight in
       musicPlayer.setTone(data.musicTone || 'musicbox');
-      if (data.musicEnabled !== false) {
-        floatBtn.classList.remove('hidden');
-      } else {
-        floatBtn.classList.add('hidden');
-      }
-
-      const overlay = el('tapToOpenOverlay');
       if (skipOverlay) {
-        overlay.classList.add('hidden');
+        el('tapToOpenOverlay').classList.add('hidden');
+        el('floatingMusicBtn').classList.remove('hidden');
+        if (data.musicEnabled) musicPlayer.start(data.musicTone || 'musicbox');
         fxEngine.launchFireworksShow();
+        if (data.photos && data.photos.length > 0) storyPlayer.play();
       } else {
-        overlay.classList.remove('hidden');
+        el('tapToOpenOverlay').classList.remove('hidden');
       }
     }
 
     // =========================================================================
-    // 13. GLOBAL INTERACTIVE BINDINGS & INITIALIZATION
+    // 13. GLOBAL CELEBRATION & NAVIGATION EVENT BINDINGS
     // =========================================================================
     function bindGlobalEvents() {
-      // Tap to Open Surprise Overlay
+      // Tap-to-Open Grand Reveal Overlay
       el('btnOpenSurprise').addEventListener('click', () => {
         el('tapToOpenOverlay').classList.add('hidden');
+        el('floatingMusicBtn').classList.remove('hidden');
         fxEngine.launchFireworksShow();
         if (currentRecipientData && currentRecipientData.musicEnabled !== false) {
           musicPlayer.start(currentRecipientData.musicTone || 'musicbox');
         }
+        if (storyPlayer.getSlides().length > 0) {
+          storyPlayer.play();
+        }
       });
 
-      // Floating Music Button
-      el('floatingMusicBtn').addEventListener('click', () => {
-        musicPlayer.toggle();
+      // Story Recap Controls (Tap Zones, Buttons, Full Story Reader & Touch Swipe)
+      el('storyTapPrev').addEventListener('click', () => storyPlayer.prev());
+      el('storyTapOpen').addEventListener('click', () => openStoryModal());
+      el('storyTapNext').addEventListener('click', () => storyPlayer.next());
+      el('btnStoryPrev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        storyPlayer.prev();
+      });
+      el('btnStoryNext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        storyPlayer.next();
+      });
+      el('btnStoryPlayPause').addEventListener('click', (e) => {
+        e.stopPropagation();
+        storyPlayer.toggle();
+      });
+      el('btnStoryExpand').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openStoryModal();
+      });
+      el('btnStoryReadFull').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openStoryModal();
+      });
+      el('btnModalPrev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderStoryModalSlide(modalSlideIndex - 1);
+      });
+      el('btnModalNext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderStoryModalSlide(modalSlideIndex + 1);
       });
 
-      // Launch Fireworks Button
-      el('btnLaunchFireworks').addEventListener('click', () => {
-        fxEngine.launchFireworksShow();
-      });
+      // Touch Swipe Support for Story Player
+      let storyTouchStartX = 0;
+      const storyShell = el('storyShell');
+      storyShell.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          storyTouchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+      storyShell.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - storyTouchStartX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0) storyPlayer.next();
+          else storyPlayer.prev();
+        }
+      }, { passive: true });
 
-      // Interactive Cake Candles
+      // Floating Music Button & Fireworks Button
+      el('floatingMusicBtn').addEventListener('click', () => musicPlayer.toggle());
+      el('btnLaunchFireworks').addEventListener('click', () => fxEngine.launchFireworksShow());
+
+      // Interactive Birthday Cake (Blow Out & Relight Candles)
       const blowOutCandles = () => {
         const flames = document.querySelectorAll('.candle-flame');
         let anyLit = false;
         flames.forEach((f) => {
-          if (f.style.display !== 'none') {
-            f.style.display = 'none';
-            anyLit = true;
-          }
+          if (f.style.display !== 'none') anyLit = true;
+          f.style.display = 'none';
         });
         if (anyLit) {
-          el('cakePromptText').textContent = '🎉 Yay! Your birthday wish is on its way!';
+          el('cakePromptText').textContent = '✨ Wish made! May every dream come true!';
           el('btnRelightCandles').classList.remove('hidden');
           fxEngine.launchFireworksShow();
-          showToast('Wish made! Happy Birthday! 🎂', 'success');
         }
       };
-
       el('interactiveCake').addEventListener('click', blowOutCandles);
       el('interactiveCake').addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -2149,7 +2826,6 @@
           blowOutCandles();
         }
       });
-
       el('btnRelightCandles').addEventListener('click', () => {
         document.querySelectorAll('.candle-flame').forEach((f) => { f.style.display = ''; });
         el('cakePromptText').textContent = 'Tap the candles below to blow them out';
