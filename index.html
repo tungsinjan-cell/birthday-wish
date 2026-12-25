@@ -88,7 +88,7 @@
     }
 
     .glass-strong {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -363,7 +363,7 @@
   </div>
 
   <!-- Floating Music Control (Visible in Celebration Mode) -->
-  <button id="floatingMusicBtn" class="hidden fixed bottom-5 right-5 z-[60] glass-strong px-4 py-3 rounded-full flex items-center gap-2.5 text-sm font-semibold text-white shadow-2xl hover:scale-105 transition">
+  <button id="floatingMusicBtn" type="button" class="hidden fixed bottom-5 right-5 z-[60] glass-strong px-4 py-3 rounded-full flex items-center gap-2.5 text-sm font-semibold text-white shadow-2xl hover:scale-105 transition">
     <span id="musicIcon" class="text-lg">🎵</span>
     <span id="musicLabel">Play Music</span>
   </button>
@@ -371,18 +371,18 @@
   <!-- ========================================================= -->
   <!-- VIEW 1: CREATOR STUDIO                                    -->
   <!-- ========================================================= -->
-  <main id="creatorView" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 hidden">
+  <main id="creatorView" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <!-- Top Header -->
     <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-semibold accent-text mb-3">
-          <span>✨</span> Birthday Countdown & Wish Studio
+          <span>✨</span> Birthday Countdown &amp; Wish Studio
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
           Craft a Magical Birthday Surprise
         </h1>
         <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">
-          Set their date of birth, add photos, wishes, and interactive gifts, then share a private link that counts down to midnight and unlocks automatically.
+          Set their date of birth, add photos, wishes, and interactive gifts, then share a short private link that counts down to midnight and unlocks automatically.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -419,8 +419,12 @@
           <span>💬</span> WhatsApp
         </a>
         <a id="btnOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="glass hover:bg-white/15 text-white px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 transition">
-          <span>🔗</span> Open
+          <span>🔗</span> Preview Link
         </a>
+      </div>
+      <div id="shareLinkSizeInfo" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2">
+        <span id="shareLinkSizeBadge" class="font-mono font-semibold text-emerald-300">Link size: 0 KB</span>
+        <span id="shareLinkSizeTip" class="text-slate-400">Ultra-short URL — only relative photo paths (e.g., photos/photo1.jpg) are encoded.</span>
       </div>
     </section>
 
@@ -432,19 +436,19 @@
         <!-- 1. Recipient Details -->
         <section class="glass rounded-2xl p-5 sm:p-6">
           <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <span>🎂</span> 1. Recipient & Countdown Date
+            <span>🎂</span> 1. Recipient &amp; Countdown Date
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Birthday Person's Name *</label>
+              <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Birthday Person's Name *</label>
               <input id="inputName" type="text" placeholder="e.g., Maya" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Date of Birth *</label>
+              <label for="inputDob" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Date of Birth *</label>
               <input id="inputDob" type="date" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">From (Your Name)</label>
+              <label for="inputSender" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">From (Your Name)</label>
               <input id="inputSender" type="text" placeholder="e.g., Alex" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
             <div class="flex items-end pb-1">
@@ -463,15 +467,15 @@
         <!-- 2. Main Greeting & Heartfelt Letter -->
         <section class="glass rounded-2xl p-5 sm:p-6">
           <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <span>💌</span> 2. Greeting & Heartfelt Letter
+            <span>💌</span> 2. Greeting &amp; Heartfelt Letter
           </h2>
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Celebration Headline</label>
+              <label for="inputHeadline" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Celebration Headline</label>
               <input id="inputHeadline" type="text" placeholder="Wishing you the brightest year ahead!" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Personal Birthday Letter</label>
+              <label for="inputLetter" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Personal Birthday Letter</label>
               <textarea id="inputLetter" rows="4" placeholder="Write something heartfelt that they'll read when the countdown hits zero..." class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-y"></textarea>
             </div>
           </div>
@@ -479,7 +483,7 @@
           <!-- Wish Cards -->
           <div class="mt-6 pt-5 border-t border-white/10">
             <div class="flex items-center justify-between mb-3">
-              <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Short Wish Cards</label>
+              <label for="inputNewWish" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Short Wish Cards</label>
               <span class="text-xs text-slate-400" id="wishCountLabel">0 wishes</span>
             </div>
             <div class="flex gap-2 mb-3">
@@ -508,7 +512,7 @@
           <div class="bg-slate-900/50 border border-white/10 rounded-xl p-4 space-y-3 mb-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Box Style</label>
+                <label for="inputGiftEmoji" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Box Style</label>
                 <select id="inputGiftEmoji" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
                   <option value="🎁">🎁 Classic Gift</option>
                   <option value="🎀">🎀 Ribbon Box</option>
@@ -519,12 +523,12 @@
                 </select>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Gift Title</label>
+                <label for="inputGiftTitle" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Gift Title</label>
                 <input id="inputGiftTitle" type="text" placeholder="e.g., Dinner on Me!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
               </div>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Hidden Surprise Message / Voucher Code</label>
+              <label for="inputGiftMessage" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Hidden Surprise Message / Voucher Code</label>
               <textarea id="inputGiftMessage" rows="2" placeholder="Redeemable anytime for your favorite restaurant + dessert!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
             </div>
             <button id="btnAddGift" type="button" class="w-full sm:w-auto glass hover:bg-white/15 px-4 py-2 rounded-xl text-xs font-semibold accent-text transition">
@@ -585,13 +589,21 @@
             <span id="photoStorageBadge" class="text-[11px] text-slate-400">0 / 8 photos</span>
           </div>
           <p class="text-xs text-slate-300 mb-4">
-            Your uploaded photos automatically stitch together into the animated scrolling background across every section and appear in the photo gallery.
+            Keep your photos inside a dedicated <code class="text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">photos/</code> folder. Only their relative paths (e.g., <code class="text-amber-300 bg-white/10 px-1.5 py-0.5 rounded">photos/photo1.jpg</code>) are encoded in the URL so links stay short and never trigger URI Too Long errors.
           </p>
 
-          <label class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-white/20 hover:border-amber-400/70 rounded-xl p-5 cursor-pointer bg-white/[0.02] hover:bg-white/[0.05] transition mb-4">
+          <!-- Add Photo by Relative Path -->
+          <div class="flex gap-2 mb-3">
+            <input id="inputPhotoPath" type="text" placeholder="photos/photo1.jpg or photo1.jpg" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <button id="btnAddPhotoPath" type="button" class="glass hover:bg-white/15 px-3.5 py-2.5 rounded-xl text-xs font-semibold accent-text whitespace-nowrap transition">
+              + Add Path
+            </button>
+          </div>
+
+          <label class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-white/20 hover:border-amber-400/70 rounded-xl p-4 cursor-pointer bg-white/[0.02] hover:bg-white/[0.05] transition mb-4">
             <span class="text-2xl">🖼️</span>
-            <span class="text-xs font-semibold text-white">Tap to Upload Photos</span>
-            <span class="text-[11px] text-slate-400">JPG, PNG, WebP (up to 8 photos)</span>
+            <span class="text-xs font-semibold text-white">Or Select Files from Your <code class="text-amber-300">photos/</code> Folder</span>
+            <span class="text-[11px] text-slate-400 text-center">Auto-fills <code class="text-slate-300">photos/filename</code> &amp; previews locally without Base64 encoding</span>
             <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
           </label>
 
@@ -644,7 +656,7 @@
               <input id="inputMusicEnabled" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
             </label>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Instrument Tone</label>
+              <label for="inputMusicTone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Instrument Tone</label>
               <div class="flex gap-2">
                 <select id="inputMusicTone" class="flex-1 bg-slate-900/70 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
                   <option value="musicbox">✨ Soft Music Box</option>
@@ -665,7 +677,7 @@
             <span>🚀</span> Save &amp; Create Shareable Link
           </button>
           <p class="text-[11px] text-center text-slate-400 mt-3">
-            Your custom birthday page is securely saved so anyone with the link can view it on any device.
+            100% serverless &amp; short URLs — only settings and relative photo paths (e.g., <code class="text-slate-300">photos/photo1.jpg</code>) are encoded in the link.
           </p>
         </section>
       </div>
@@ -676,6 +688,11 @@
   <!-- VIEW 2: RECIPIENT COUNTDOWN (LOCKED STATE)                -->
   <!-- ========================================================= -->
   <section id="countdownView" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 text-center hidden">
+    <!-- Subtle Customize / Create Your Own Button -->
+    <button id="btnCustomizeFromCountdown" type="button" class="fixed top-4 right-4 z-50 glass hover:bg-white/15 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-1.5">
+      <span>✨</span> Customize / Create Your Own
+    </button>
+
     <!-- Preview Mode Return Pill -->
     <div id="countdownPreviewBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2 rounded-full flex items-center gap-3 text-xs font-semibold">
       <span class="text-amber-300">Creator Test Mode</span>
@@ -727,6 +744,11 @@
   <!-- VIEW 3: RECIPIENT CELEBRATION (UNLOCKED STATE)            -->
   <!-- ========================================================= -->
   <section id="celebrationView" class="relative z-10 min-h-screen pb-24 hidden">
+    <!-- Subtle Customize / Create Your Own Button -->
+    <button id="btnCustomizeFromCelebration" type="button" class="fixed top-4 right-4 z-50 glass hover:bg-white/15 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 hover:text-white transition flex items-center gap-1.5">
+      <span>✨</span> Customize / Create Your Own
+    </button>
+
     <!-- Preview Mode Return Pill -->
     <div id="celebrationPreviewBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2 rounded-full flex items-center gap-3 text-xs font-semibold">
       <span class="text-amber-300">Previewing Unlocked Page</span>
@@ -877,620 +899,701 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC + FIREBASE FIRESTORE + WEB AUDIO API    -->
+  <!-- APPLICATION LOGIC + SERVERLESS URL SHARING + WEB AUDIO    -->
   <!-- ========================================================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     // =========================================================================
-    // 1. FIREBASE INITIALIZATION & AUTHENTICATION
+    // 1. DOM & STRING HELPERS
     // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'birthday-surprise-studio';
-    let db = null;
-    let auth = null;
-    let currentUser = null;
+    function el(id) {
+      return document.getElementById(id);
+    }
 
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          console.warn('Firebase config not found in environment.');
-          return false;
-        }
-        const firebaseConfig = typeof __firebase_config === 'string'
-          ? JSON.parse(__firebase_config)
-          : __firebase_config;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, '&#96;');
+    }
 
-        // Authenticate FIRST before any Firestore operation
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-        return true;
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        showToast('Could not connect to cloud storage. Preview mode still works!', 'error');
-        return false;
-      }
+    function setLoading(show, text = 'Loading birthday surprise...') {
+      const overlay = el('loadingOverlay');
+      const label = el('loadingText');
+      if (!overlay) return;
+      if (label) label.textContent = text;
+      overlay.classList.toggle('hidden', !show);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = el('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'border-emerald-400/50 text-emerald-100',
+        error: 'border-rose-400/50 text-rose-100',
+        info: 'border-amber-400/40 text-slate-100'
+      };
+      const icons = { success: '✅', error: '⚠️', info: '✨' };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto glass-strong border ${colors[type] || colors.info} rounded-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 animate-pop`;
+      toast.innerHTML = `<span>${icons[type] || icons.info}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 320);
+      }, 3400);
     }
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 2. RELATIVE PHOTO PATHS & SERVERLESS URL ENCODING / DECODING
+    // =========================================================================
+    function normalizePhotoPath(rawPath) {
+      const cleaned = String(rawPath || '').trim().replace(/\\/g, '/');
+      if (!cleaned) return '';
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/|photos\/)/i.test(cleaned)) {
+        return cleaned;
+      }
+      return `photos/${cleaned}`;
+    }
+
+    function getPhotoSrc(photo) {
+      if (!photo) return '';
+      if (typeof photo === 'string') return normalizePhotoPath(photo);
+      return photo.previewUrl || normalizePhotoPath(photo.path);
+    }
+
+    function getPhotoFallbackUrl(path) {
+      const label = (path || 'photos/').split('/').pop() || 'Photo';
+      return `https://placehold.co/400x500/1e293b/fde68a?text=${encodeURIComponent(label)}`;
+    }
+
+    function toBase64Url(str) {
+      try {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        bytes.forEach((b) => { binary += String.fromCharCode(b); });
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function fromBase64Url(b64) {
+      try {
+        let padded = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+        while (padded.length % 4) padded += '=';
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function tryDecodeArray(b64) {
+      if (!b64) return null;
+      try {
+        const json = fromBase64Url(b64);
+        if (!json) return null;
+        const parsed = JSON.parse(json);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function buildShareUrl(payload) {
+      const params = new URLSearchParams();
+      params.set('v', '2');
+      if (payload.name) params.set('name', payload.name);
+      if (payload.dob) params.set('dob', payload.dob);
+      if (payload.sender) params.set('sender', payload.sender);
+      params.set('showAge', payload.showAge ? '1' : '0');
+      if (payload.theme) params.set('theme', payload.theme);
+      if (payload.headline) params.set('headline', payload.headline);
+      if (payload.letter) params.set('letter', payload.letter);
+      params.set('bgOpacity', String(payload.bgOpacity ?? 42));
+      params.set('bgSpeed', payload.bgSpeed || 'medium');
+      params.set('bgStyle', payload.bgStyle || 'polaroid');
+      params.set('music', payload.musicEnabled ? '1' : '0');
+      params.set('tone', payload.musicTone || 'musicbox');
+
+      if (Array.isArray(payload.wishes) && payload.wishes.length > 0) {
+        params.set('wishes', toBase64Url(JSON.stringify(payload.wishes)));
+      }
+      if (Array.isArray(payload.gifts) && payload.gifts.length > 0) {
+        params.set('gifts', toBase64Url(JSON.stringify(payload.gifts)));
+      }
+      if (Array.isArray(payload.photos) && payload.photos.length > 0) {
+        // Encode ONLY relative file paths (no Base64 image data) to keep URLs short
+        const paths = payload.photos
+          .map((p) => normalizePhotoPath(typeof p === 'string' ? p : p.path))
+          .filter(Boolean);
+        if (paths.length > 0) {
+          params.set('photos', paths.join(','));
+          const captions = payload.photos.map((p) => (typeof p === 'string' ? '' : (p.caption || '').trim()));
+          if (captions.some(Boolean)) {
+            params.set('captions', toBase64Url(JSON.stringify(captions)));
+          }
+        }
+      }
+
+      const base = `${window.location.origin === 'null' ? '' : window.location.origin}${window.location.pathname}`;
+      return `${base}?${params.toString()}`;
+    }
+
+    function parseShareUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.has('name') && !params.has('dob') && !params.has('v')) {
+        return null;
+      }
+
+      const validThemes = ['midnight-gold', 'rose-velvet', 'starry-lavender', 'emerald-glow'];
+      const theme = validThemes.includes(params.get('theme')) ? params.get('theme') : 'midnight-gold';
+
+      const decoded = {
+        name: params.get('name') || 'Friend',
+        dob: params.get('dob') || '',
+        sender: params.get('sender') || 'Someone Special',
+        showAge: params.get('showAge') !== '0',
+        theme,
+        headline: params.get('headline') || 'Wishing you the brightest year ahead!',
+        letter: params.get('letter') || 'Happy Birthday! May your day be filled with joy, laughter, and unforgettable memories.',
+        bgOpacity: Math.min(75, Math.max(15, Number(params.get('bgOpacity')) || 42)),
+        bgSpeed: ['slow', 'medium', 'lively'].includes(params.get('bgSpeed')) ? params.get('bgSpeed') : 'medium',
+        bgStyle: ['polaroid', 'mosaic'].includes(params.get('bgStyle')) ? params.get('bgStyle') : 'polaroid',
+        musicEnabled: params.get('music') !== '0',
+        musicTone: ['musicbox', 'piano', 'chimes'].includes(params.get('tone')) ? params.get('tone') : 'musicbox',
+        wishes: params.has('wishes') ? (tryDecodeArray(params.get('wishes')) || []) : [],
+        gifts: params.has('gifts') ? (tryDecodeArray(params.get('gifts')) || []) : [],
+        photos: []
+      };
+
+      if (params.has('photos')) {
+        const rawPhotos = params.get('photos') || '';
+        let parsedPhotos = [];
+
+        const arr = tryDecodeArray(rawPhotos);
+        if (arr) {
+          parsedPhotos = arr
+            .map((item) => {
+              if (typeof item === 'string') return { path: normalizePhotoPath(item), caption: '' };
+              if (item && typeof item === 'object' && item.path) {
+                return { path: normalizePhotoPath(item.path), caption: item.caption || '' };
+              }
+              return null;
+            })
+            .filter((p) => p && p.path && !p.path.startsWith('data:'));
+        } else {
+          const captions = params.has('captions') ? (tryDecodeArray(params.get('captions')) || []) : [];
+          parsedPhotos = rawPhotos
+            .split(',')
+            .map((segment, idx) => ({
+              path: normalizePhotoPath(segment),
+              caption: typeof captions[idx] === 'string' ? captions[idx] : ''
+            }))
+            .filter((p) => p && p.path && !p.path.startsWith('data:'));
+        }
+        decoded.photos = parsedPhotos;
+      }
+
+      return decoded;
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & VIEW REFERENCES
     // =========================================================================
     const defaultState = {
-      name: 'Maya',
+      name: '',
       dob: '',
-      sender: 'Alex',
+      sender: '',
       showAge: true,
       theme: 'midnight-gold',
-      headline: 'Wishing you a year filled with magic, laughter & unforgettable moments!',
-      letter: 'Happy Birthday! Thank you for bringing so much warmth, kindness, and joy into every room you walk into. May this new chapter bring you everything you have been dreaming of and more.',
+      headline: 'Wishing you the brightest year ahead!',
+      letter: 'Happy Birthday! May your day be filled with joy, laughter, warm hugs, and all the little things that make you smile.',
       wishes: [
-        'May all your wildest dreams come true this year ✨',
-        'Wishing you endless adventures, good health & laughter 🥂',
-        'Here is to another year of shining bright! 🌟'
+        'May all your biggest dreams come true this year! ✨',
+        'Wishing you endless laughter, health, and unforgettable adventures! 🎉'
       ],
       gifts: [
         { emoji: '🎁', title: 'Dinner on Me!', message: 'Redeemable anytime for your favorite restaurant + dessert of your choice!' },
         { emoji: '🎟️', title: 'Movie Night Pass', message: 'You pick the movie, I bring all the snacks and popcorn.' }
       ],
-      photos: [], // { dataUrl, caption }
+      photos: [], // { path: 'photos/photo1.jpg', caption: '', previewUrl?: 'blob:...' }
       bgOpacity: 42,
-      bgSpeed: 'medium', // 'slow' | 'medium' | 'lively'
-      bgStyle: 'polaroid', // 'polaroid' | 'mosaic'
+      bgSpeed: 'medium',
+      bgStyle: 'polaroid',
       musicEnabled: true,
       musicTone: 'musicbox'
     };
 
-    let state = structuredClone(defaultState);
-    let countdownInterval = null;
-    let isPreviewMode = false;
-    let candlesBlown = false;
+    let state = JSON.parse(JSON.stringify(defaultState));
+    let activeCountdownInterval = null;
+    let currentRecipientData = null;
 
-    // =========================================================================
-    // 3. DOM REFERENCES
-    // =========================================================================
-    const el = (id) => document.getElementById(id);
-
-    const creatorView = el('creatorView');
-    const countdownView = el('countdownView');
-    const celebrationView = el('celebrationView');
-    const loadingOverlay = el('loadingOverlay');
-    const loadingText = el('loadingText');
-    const floatingMusicBtn = el('floatingMusicBtn');
-
-    // =========================================================================
-    // 4. TOAST & LOADING HELPERS
-    // =========================================================================
-    function showToast(message, type = 'info') {
-      const container = el('toastContainer');
-      const toast = document.createElement('div');
-      const colors = type === 'error'
-        ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
-        : type === 'success'
-        ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100'
-        : 'border-white/20 bg-slate-900/90 text-white';
-
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md text-xs sm:text-sm font-medium shadow-xl animate-pop ${colors}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 320);
-      }, 3600);
+    function applyTheme(theme) {
+      document.body.setAttribute('data-theme', theme || 'midnight-gold');
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        const isSelected = card.dataset.themeChoice === theme;
+        card.classList.toggle('border-amber-400', isSelected);
+        card.classList.toggle('bg-slate-900/70', isSelected);
+        card.classList.toggle('border-white/15', !isSelected);
+        card.classList.toggle('bg-slate-900/50', !isSelected);
+      });
     }
 
-    function setLoading(show, text = 'Loading...') {
-      loadingText.textContent = text;
-      loadingOverlay.classList.toggle('hidden', !show);
+    function showView(viewName) {
+      const views = {
+        creator: el('creatorView'),
+        countdown: el('countdownView'),
+        celebration: el('celebrationView')
+      };
+      Object.entries(views).forEach(([key, node]) => {
+        if (node) node.classList.toggle('hidden', key !== viewName);
+      });
+
+      if (viewName !== 'countdown' && activeCountdownInterval) {
+        clearInterval(activeCountdownInterval);
+        activeCountdownInterval = null;
+      }
+      if (viewName !== 'celebration') {
+        musicPlayer.stop();
+        stopBalloons();
+        const floatBtn = el('floatingMusicBtn');
+        if (floatBtn) floatBtn.classList.add('hidden');
+        const overlay = el('tapToOpenOverlay');
+        if (overlay) overlay.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
-    // 5. AMBIENT STARFIELD & BALLOONS
+    // 4. BIRTHDAY DATE CALCULATOR
     // =========================================================================
-    function createStarfield() {
-      const container = el('starfield');
-      container.innerHTML = '';
-      for (let i = 0; i < 45; i++) {
-        const star = document.createElement('div');
-        star.className = 'star-dot';
-        const size = Math.random() * 2.5 + 1;
-        star.style.width = `${size}px`;
-        star.style.height = `${size}px`;
-        star.style.left = `${Math.random() * 100}vw`;
-        star.style.top = `${Math.random() * 100}vh`;
-        star.style.animationDuration = `${2.5 + Math.random() * 4}s`;
-        star.style.animationDelay = `${Math.random() * 4}s`;
-        container.appendChild(star);
+    function computeBirthdayInfo(dobStr) {
+      if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return null;
+      const [birthYear, birthMonth, birthDay] = dobStr.split('-').map(Number);
+      const now = new Date();
+      const todayYear = now.getFullYear();
+      const todayMonth = now.getMonth() + 1;
+      const todayDay = now.getDate();
+
+      // Handle Feb 29 on non-leap years gracefully (celebrates Feb 28)
+      const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      const effectiveDay = (y) => (birthMonth === 2 && birthDay === 29 && !isLeap(y) ? 28 : birthDay);
+
+      const isTodayBirthday = todayMonth === birthMonth && todayDay === effectiveDay(todayYear);
+      let targetYear = todayYear;
+      let targetDate = new Date(targetYear, birthMonth - 1, effectiveDay(targetYear), 0, 0, 0, 0);
+
+      if (!isTodayBirthday && targetDate.getTime() <= now.getTime()) {
+        targetYear += 1;
+        targetDate = new Date(targetYear, birthMonth - 1, effectiveDay(targetYear), 0, 0, 0, 0);
+      }
+
+      const turningAge = targetYear - birthYear;
+      const diffMs = Math.max(0, targetDate.getTime() - now.getTime());
+      const daysAway = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      return {
+        isTodayBirthday,
+        targetDate,
+        turningAge: turningAge > 0 ? turningAge : null,
+        daysAway,
+        formattedTarget: targetDate.toLocaleDateString(undefined, {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })
+      };
+    }
+
+    function updateDobPreview() {
+      const dobVal = el('inputDob').value;
+      const previewEl = el('dobPreviewText');
+      if (!previewEl) return;
+      const info = computeBirthdayInfo(dobVal);
+      if (!info) {
+        previewEl.textContent = 'Enter a date of birth to calculate the next birthday countdown.';
+        return;
+      }
+      if (info.isTodayBirthday) {
+        previewEl.innerHTML = `<strong class="text-emerald-300">Today is their birthday!</strong> The link will unlock immediately into the celebration${info.turningAge ? ` (turning ${info.turningAge})` : ''}.`;
+      } else {
+        previewEl.innerHTML = `Next birthday: <strong class="text-white">${escapeHtml(info.formattedTarget)}</strong> (${info.daysAway} day${info.daysAway === 1 ? '' : 's'} away${info.turningAge ? `, turning ${info.turningAge}` : ''}).`;
       }
     }
 
-    function startBalloons() {
-      const layer = el('balloonLayer');
-      layer.innerHTML = '';
-      const emojis = ['🎈', '✨', '🎊', '🎈', '🌟', '🎉'];
-      for (let i = 0; i < 14; i++) {
-        const b = document.createElement('div');
-        b.className = 'floating-balloon';
-        b.textContent = emojis[i % emojis.length];
-        b.style.left = `${Math.random() * 94 + 2}vw`;
-        b.style.fontSize = `${22 + Math.random() * 20}px`;
-        b.style.animationDuration = `${11 + Math.random() * 10}s`;
-        b.style.animationDelay = `${Math.random() * 8}s`;
-        layer.appendChild(b);
-      }
-    }
-
-    function stopBalloons() {
-      el('balloonLayer').innerHTML = '';
-    }
-
     // =========================================================================
-    // 5B. STITCHED MULTI-PHOTO ANIMATED SCROLL-DOWN BACKGROUND RENDERER
+    // 5. STITCHED MULTI-PHOTO ANIMATED SCROLL-DOWN BACKGROUND
     // =========================================================================
-    const placeholderMemories = [
-      { emoji: '🎂', label: 'Sweet Memories' },
-      { emoji: '✨', label: 'Golden Moments' },
-      { emoji: '🎈', label: 'Celebration' },
-      { emoji: '📸', label: 'Your Photos Here' },
-      { emoji: '🎁', label: 'Special Day' },
-      { emoji: '🌟', label: 'Best Wishes' }
-    ];
-
-    function renderPhotoBackground(data = state) {
+    function renderPhotoBackground(data) {
       const lanesContainer = el('photoBgLanes');
       if (!lanesContainer) return;
 
-      const opacity = (data.bgOpacity ?? 42) / 100;
+      const opacity = Math.min(75, Math.max(15, Number(data.bgOpacity ?? 42))) / 100;
+      const speedMap = { slow: 58, medium: 36, lively: 22 };
+      const baseDuration = speedMap[data.bgSpeed] || 36;
+      const styleClass = data.bgStyle === 'mosaic' ? 'bg-style-mosaic' : 'bg-style-polaroid';
+
       lanesContainer.style.setProperty('--photo-bg-opacity', String(opacity));
-
-      const styleMode = data.bgStyle === 'mosaic' ? 'mosaic' : 'polaroid';
-      lanesContainer.classList.toggle('bg-style-polaroid', styleMode === 'polaroid');
-      lanesContainer.classList.toggle('bg-style-mosaic', styleMode === 'mosaic');
-
-      const speedBase = data.bgSpeed === 'slow' ? 54 : data.bgSpeed === 'lively' ? 22 : 36;
-      const laneSpeedMultipliers = [1.0, 1.28, 0.92, 1.18];
-      const laneDelays = [-4, -19, -11, -27];
-
-      const userPhotos = Array.isArray(data.photos) ? data.photos : [];
-      const hasPhotos = userPhotos.length > 0;
-
+      lanesContainer.className = styleClass;
       lanesContainer.innerHTML = '';
 
-      for (let laneIdx = 0; laneIdx < 4; laneIdx++) {
+      const photos = Array.isArray(data.photos) ? data.photos.filter(Boolean) : [];
+      const placeholderIcons = ['🎂', '✨', '🎈', '📸', '🎁', '💖', '🎉', '🌟'];
+      const laneCount = 4;
+      const tilesPerHalf = 5;
+
+      for (let laneIdx = 0; laneIdx < laneCount; laneIdx++) {
         const lane = document.createElement('div');
         lane.className = 'photo-lane';
 
         const track = document.createElement('div');
         track.className = 'photo-lane-track';
-        const duration = (speedBase * laneSpeedMultipliers[laneIdx]).toFixed(1);
+        // Stagger speeds & starting offsets so adjacent lanes feel handcrafted and organic
+        const duration = baseDuration + (laneIdx % 2 === 0 ? 0 : 7) + laneIdx * 2.5;
+        const delay = -(laneIdx * (duration / laneCount));
         track.style.animationDuration = `${duration}s`;
-        track.style.animationDelay = `${laneDelays[laneIdx]}s`;
+        track.style.animationDelay = `${delay}s`;
 
-        // Build 6 items per half-track, then duplicate for seamless infinite downward scroll
-        const halfItems = [];
-        for (let i = 0; i < 6; i++) {
-          if (hasPhotos) {
-            // Staggered index so adjacent lanes show different photos
-            const photoIdx = (i + laneIdx * 2) % userPhotos.length;
-            halfItems.push({ type: 'photo', item: userPhotos[photoIdx] });
+        const halfTiles = [];
+        for (let t = 0; t < tilesPerHalf; t++) {
+          if (photos.length > 0) {
+            const p = photos[(t + laneIdx * 2) % photos.length];
+            const src = getPhotoSrc(p);
+            const fallback = getPhotoFallbackUrl(p.path);
+            halfTiles.push(`
+              <div class="bg-photo-tile">
+                <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="" class="bg-photo-img" loading="lazy" />
+              </div>
+            `);
           } else {
-            const phIdx = (i + laneIdx * 2) % placeholderMemories.length;
-            halfItems.push({ type: 'placeholder', item: placeholderMemories[phIdx] });
+            const icon = placeholderIcons[(t + laneIdx * 3) % placeholderIcons.length];
+            halfTiles.push(`
+              <div class="bg-photo-tile">
+                <div class="bg-photo-placeholder">
+                  <span class="text-3xl opacity-75">${icon}</span>
+                  <span class="text-[10px] uppercase tracking-widest opacity-55 font-semibold">Memory</span>
+                </div>
+              </div>
+            `);
           }
         }
 
-        const fullItems = [...halfItems, ...halfItems];
-        fullItems.forEach((entry) => {
-          const tile = document.createElement('div');
-          tile.className = 'bg-photo-tile';
-          if (entry.type === 'photo') {
-            tile.innerHTML = `<img src="${entry.item.dataUrl}" alt="" loading="lazy" class="bg-photo-img" />`;
-          } else {
-            tile.innerHTML = `
-              <div class="bg-photo-placeholder">
-                <span class="text-3xl opacity-80">${entry.item.emoji}</span>
-                <span class="text-[11px] font-medium tracking-wide uppercase opacity-70">${entry.item.label}</span>
-              </div>
-            `;
-          }
-          track.appendChild(tile);
-        });
-
+        // Duplicate tile set for a seamless -50% -> 0% infinite downward loop
+        track.innerHTML = halfTiles.join('') + halfTiles.join('');
         lane.appendChild(track);
         lanesContainer.appendChild(lane);
       }
     }
 
     // =========================================================================
-    // 6. SMART BIRTHDAY COUNTDOWN MATH
+    // 6. STARFIELD & FLOATING BALLOONS
     // =========================================================================
-    function computeBirthdayInfo(dobStr) {
-      if (!dobStr) return null;
-      const parts = dobStr.split('-').map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return null;
-      const [birthYear, birthMonth, birthDay] = parts;
-
-      const now = new Date();
-      const currentYear = now.getFullYear();
-
-      // Check if today IS their birthday
-      const isTodayBirthday =
-        now.getMonth() + 1 === birthMonth && now.getDate() === birthDay;
-
-      if (isTodayBirthday) {
-        return {
-          isBirthdayToday: true,
-          targetDate: now,
-          turningAge: Math.max(0, currentYear - birthYear)
-        };
-      }
-
-      // Otherwise calculate next upcoming birthday at 00:00:00 local time
-      let targetYear = currentYear;
-      let targetDate = new Date(targetYear, birthMonth - 1, birthDay, 0, 0, 0, 0);
-      if (targetDate.getTime() <= now.getTime()) {
-        targetYear = currentYear + 1;
-        targetDate = new Date(targetYear, birthMonth - 1, birthDay, 0, 0, 0, 0);
-      }
-
-      return {
-        isBirthdayToday: false,
-        targetDate,
-        turningAge: Math.max(0, targetYear - birthYear)
-      };
-    }
-
-    function updateDobPreview() {
-      const info = computeBirthdayInfo(state.dob);
-      const pillText = el('dobPreviewText');
-      if (!info) {
-        pillText.textContent = 'Enter a date of birth to calculate the next birthday countdown.';
-        return;
-      }
-      if (info.isBirthdayToday) {
-        pillText.innerHTML = `🎉 <strong class="text-emerald-300">Today is their birthday!</strong> Opening the link will unlock the celebration immediately (Turning ${info.turningAge}).`;
-      } else {
-        const formatted = info.targetDate.toLocaleDateString(undefined, {
-          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-        });
-        pillText.innerHTML = `⏳ Next birthday: <strong class="text-white">${formatted}</strong> (Turning ${info.turningAge}).`;
+    function createStarfield() {
+      const container = el('starfield');
+      if (!container) return;
+      container.innerHTML = '';
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'star-dot';
+        const size = (Math.random() * 2.4 + 1).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.animationDuration = `${(Math.random() * 3.5 + 2).toFixed(2)}s`;
+        dot.style.animationDelay = `${(Math.random() * 4).toFixed(2)}s`;
+        container.appendChild(dot);
       }
     }
 
-    // =========================================================================
-    // 7. WEB AUDIO API: PLEASANT POLYPHONIC "HAPPY BIRTHDAY" SYNTHESIZER
-    // =========================================================================
-    class BirthdayMusicPlayer {
-      constructor() {
-        this.ctx = null;
-        this.isPlaying = false;
-        this.timerIds = [];
-        this.tone = 'musicbox';
-
-        // Note frequencies (Hz)
-        const N = {
-          C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
-          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
-          A4: 440.00, Bb4: 466.16, C5: 523.25
-        };
-
-        // Polyphonic arrangement of "Happy Birthday to You" in F Major
-        // [melodyFreq, chordArray, durationBeats]
-        this.score = [
-          [N.C4, [N.F3, N.A3], 0.75],
-          [N.C4, null, 0.25],
-          [N.D4, [N.F3, N.C4], 1.0],
-          [N.C4, [N.F3, N.A3], 1.0],
-          [N.F4, [N.F3, N.A3, N.C4], 1.0],
-          [N.E4, [N.C3, N.G3, N.C4], 2.0],
-
-          [N.C4, [N.C3, N.G3], 0.75],
-          [N.C4, null, 0.25],
-          [N.D4, [N.C3, N.G3], 1.0],
-          [N.C4, [N.C3, N.G3], 1.0],
-          [N.G4, [N.C3, N.G3, N.Bb3], 1.0],
-          [N.F4, [N.F3, N.A3, N.C4], 2.0],
-
-          [N.C4, [N.F3, N.A3], 0.75],
-          [N.C4, null, 0.25],
-          [N.C5, [N.F3, N.A3, N.C4], 1.0],
-          [N.A4, [N.F3, N.C4], 1.0],
-          [N.F4, [N.Bb3, N.D4], 1.0],
-          [N.E4, [N.Bb3, N.D4], 1.0],
-          [N.D4, [N.Bb3, N.D4], 1.5],
-
-          [N.Bb4, [N.Bb3, N.F4], 0.75],
-          [N.Bb4, null, 0.25],
-          [N.A4, [N.F3, N.C4], 1.0],
-          [N.F4, [N.F3, N.A3], 1.0],
-          [N.G4, [N.C3, N.G3, N.Bb3], 1.0],
-          [N.F4, [N.F3, N.A3, N.C4], 2.5]
-        ];
+    function startBalloons() {
+      const layer = el('balloonLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const balloons = ['🎈', '🎈', '🎉', '✨', '🎊', '💖'];
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'floating-balloon';
+        b.textContent = balloons[i % balloons.length];
+        b.style.left = `${(Math.random() * 92 + 4).toFixed(1)}%`;
+        b.style.fontSize = `${Math.round(Math.random() * 18 + 24)}px`;
+        b.style.animationDuration = `${(Math.random() * 9 + 11).toFixed(1)}s`;
+        b.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
+        layer.appendChild(b);
       }
+    }
 
-      ensureContext() {
-        if (!this.ctx) {
+    function stopBalloons() {
+      const layer = el('balloonLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    // =========================================================================
+    // 7. WEB AUDIO API POLYPHONIC "HAPPY BIRTHDAY" SYNTHESIZER
+    // =========================================================================
+    const musicPlayer = (() => {
+      let ctx = null;
+      let isPlaying = false;
+      let loopTimer = null;
+      let activeNodes = [];
+      let currentTone = 'musicbox';
+
+      // "Happy Birthday" melody (frequency in Hz, duration in beats, optional chord bass)
+      const MELODY = [
+        [392.00, 0.75, 196.00], [392.00, 0.25, null], [440.00, 1.0, 261.63], [392.00, 1.0, null], [523.25, 1.0, 261.63], [493.88, 2.0, 196.00],
+        [392.00, 0.75, 196.00], [392.00, 0.25, null], [440.00, 1.0, 196.00], [392.00, 1.0, null], [587.33, 1.0, 246.94], [523.25, 2.0, 261.63],
+        [392.00, 0.75, 261.63], [392.00, 0.25, null], [783.99, 1.0, 261.63], [659.25, 1.0, null], [523.25, 1.0, 349.23], [493.88, 1.0, null], [440.00, 1.5, 349.23],
+        [698.46, 0.75, 349.23], [698.46, 0.25, null], [659.25, 1.0, 261.63], [523.25, 1.0, 196.00], [587.33, 1.0, 196.00], [523.25, 2.2, 261.63]
+      ];
+
+      function ensureContext() {
+        if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
         }
-        if (this.ctx.state === 'suspended') {
-          this.ctx.resume();
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
         }
+        return ctx;
       }
 
-      playTone(freq, startTime, duration, volume = 0.14, isChord = false) {
-        if (!this.ctx) return;
-        const osc = this.ctx.createOscillator();
-        const overtone = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        const overtoneGain = this.ctx.createGain();
+      function scheduleNote(freq, startTime, duration, volume = 0.14) {
+        if (!ctx || !freq) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-        if (this.tone === 'piano') {
+        if (currentTone === 'piano') {
           osc.type = 'triangle';
-          overtone.type = 'sine';
-          overtone.frequency.setValueAtTime(freq * 2, startTime);
-          overtoneGain.gain.setValueAtTime(0.18, startTime);
-        } else if (this.tone === 'chimes') {
+        } else if (currentTone === 'chimes') {
           osc.type = 'sine';
-          overtone.type = 'sine';
-          overtone.frequency.setValueAtTime(freq * 3, startTime);
-          overtoneGain.gain.setValueAtTime(0.12, startTime);
         } else {
-          // Soft Music Box
           osc.type = 'sine';
-          overtone.type = 'triangle';
-          overtone.frequency.setValueAtTime(freq * 2, startTime);
-          overtoneGain.gain.setValueAtTime(0.08, startTime);
         }
 
         osc.frequency.setValueAtTime(freq, startTime);
 
-        const peak = isChord ? volume * 0.32 : volume;
-        const attack = this.tone === 'piano' ? 0.025 : 0.015;
-        const release = Math.max(0.45, duration * 1.15);
+        const attack = currentTone === 'chimes' ? 0.015 : 0.025;
+        const release = currentTone === 'chimes' ? duration * 1.45 : duration * 0.95;
 
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(peak, startTime + attack);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + attack);
         gain.gain.exponentialRampToValueAtTime(0.0001, startTime + release);
 
         osc.connect(gain);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(gain);
-        gain.connect(this.ctx.destination);
-
+        gain.connect(ctx.destination);
         osc.start(startTime);
-        overtone.start(startTime);
         osc.stop(startTime + release + 0.05);
-        overtone.stop(startTime + release + 0.05);
+        activeNodes.push(osc);
       }
 
-      start(tone = 'musicbox', loop = true) {
-        this.stop();
-        this.tone = tone;
-        this.ensureContext();
-        this.isPlaying = true;
-        this.updateFloatingUI();
-        this.schedulePass(loop);
-      }
+      function playCycle() {
+        if (!isPlaying || !ctx) return;
+        const beatSec = 0.44;
+        let t = ctx.currentTime + 0.08;
 
-      schedulePass(loop) {
-        if (!this.isPlaying) return;
-        const beatSec = 0.46;
-        let offset = 0.08;
-        const now = this.ctx.currentTime;
-
-        for (const [melody, chord, beats] of this.score) {
+        for (const [freq, beats, bass] of MELODY) {
           const dur = beats * beatSec;
-          this.playTone(melody, now + offset, dur, 0.16, false);
-          if (chord) {
-            for (const cFreq of chord) {
-              this.playTone(cFreq, now + offset, dur * 1.3, 0.14, true);
-            }
+          scheduleNote(freq, t, dur, 0.13);
+          if (currentTone === 'musicbox') {
+            scheduleNote(freq * 2, t, dur * 0.65, 0.035);
           }
-          offset += dur;
+          if (bass) {
+            scheduleNote(bass, t, dur * 1.3, 0.06);
+          }
+          t += dur;
         }
 
-        if (loop) {
-          const id = setTimeout(() => {
-            if (this.isPlaying) this.schedulePass(true);
-          }, (offset + 0.8) * 1000);
-          this.timerIds.push(id);
-        } else {
-          const id = setTimeout(() => {
-            this.isPlaying = false;
-            this.updateFloatingUI();
-          }, (offset + 0.3) * 1000);
-          this.timerIds.push(id);
-        }
+        const totalMs = Math.ceil((t - ctx.currentTime + 0.8) * 1000);
+        loopTimer = setTimeout(() => {
+          if (isPlaying) playCycle();
+        }, totalMs);
       }
 
-      stop() {
-        this.isPlaying = false;
-        this.timerIds.forEach(clearTimeout);
-        this.timerIds = [];
-        this.updateFloatingUI();
-      }
-
-      toggle(tone) {
-        if (this.isPlaying) {
-          this.stop();
-        } else {
-          this.start(tone || this.tone, true);
-        }
-      }
-
-      updateFloatingUI() {
+      function updateButtonUI() {
         const icon = el('musicIcon');
         const label = el('musicLabel');
-        if (!icon || !label) return;
-        if (this.isPlaying) {
-          icon.textContent = '🔊';
-          label.textContent = 'Pause Music';
-        } else {
-          icon.textContent = '🎵';
-          label.textContent = 'Play Music';
+        if (icon) icon.textContent = isPlaying ? '🔊' : '🎵';
+        if (label) label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+      }
+
+      return {
+        setTone(tone) {
+          currentTone = tone || 'musicbox';
+        },
+        start(tone) {
+          if (tone) currentTone = tone;
+          if (!ensureContext()) return;
+          this.stop();
+          isPlaying = true;
+          updateButtonUI();
+          playCycle();
+        },
+        stop() {
+          isPlaying = false;
+          if (loopTimer) {
+            clearTimeout(loopTimer);
+            loopTimer = null;
+          }
+          activeNodes.forEach((n) => {
+            try { n.stop(); } catch (_) {}
+          });
+          activeNodes = [];
+          updateButtonUI();
+        },
+        toggle() {
+          if (isPlaying) this.stop();
+          else this.start(currentTone);
+        },
+        playPreview(tone) {
+          if (tone) currentTone = tone;
+          if (!ensureContext()) return;
+          this.stop();
+          const beatSec = 0.36;
+          let t = ctx.currentTime + 0.05;
+          for (let i = 0; i < 6; i++) {
+            const [freq, beats, bass] = MELODY[i];
+            const dur = beats * beatSec;
+            scheduleNote(freq, t, dur, 0.14);
+            if (bass) scheduleNote(bass, t, dur * 1.2, 0.06);
+            t += dur;
+          }
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 8. FULLSCREEN FIREWORKS & CONFETTI CANVAS ENGINE
+    // =========================================================================
+    const fxEngine = (() => {
+      const canvas = el('fxCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const particles = [];
+      const colors = ['#fbbf24', '#fb7185', '#c084fc', '#34d399', '#38bdf8', '#fde68a', '#ffffff'];
+
+      function resize() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function spawnBurst(x, y, count = 48) {
+        if (!canvas) return;
+        const cx = x ?? window.innerWidth * (0.2 + Math.random() * 0.6);
+        const cy = y ?? window.innerHeight * (0.18 + Math.random() * 0.42);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          const speed = Math.random() * 5.8 + 1.8;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: Math.random() * 4.5 + 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.015 + 0.011,
+            gravity: 0.08,
+            shape: Math.random() > 0.45 ? 'circle' : 'rect',
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25
+          });
         }
       }
-    }
 
-    const musicPlayer = new BirthdayMusicPlayer();
-
-    // =========================================================================
-    // 8. HTML5 CANVAS FIREWORKS & CONFETTI ENGINE
-    // =========================================================================
-    const fxCanvas = el('fxCanvas');
-    const fxCtx = fxCanvas.getContext('2d');
-    let particles = [];
-    let fxRunning = false;
-
-    function resizeFxCanvas() {
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeFxCanvas);
-    resizeFxCanvas();
-
-    function spawnBurst(x, y, count = 48, isConfetti = false) {
-      const palette = ['#fbbf24', '#fb7185', '#c084fc', '#34d399', '#38bdf8', '#fef08a', '#ffffff'];
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = isConfetti ? (2 + Math.random() * 7) : (1.5 + Math.random() * 5.5);
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - (isConfetti ? 2.5 : 0),
-          size: isConfetti ? (4 + Math.random() * 5) : (2 + Math.random() * 2.5),
-          color: palette[Math.floor(Math.random() * palette.length)],
-          alpha: 1,
-          decay: 0.012 + Math.random() * 0.015,
-          gravity: isConfetti ? 0.14 : 0.06,
-          isConfetti,
-          rot: Math.random() * Math.PI,
-          vRot: (Math.random() - 0.5) * 0.2
-        });
-      }
-      if (!fxRunning) {
-        fxRunning = true;
-        requestAnimationFrame(animateFx);
-      }
-    }
-
-    function launchFireworksShow() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      spawnBurst(w * 0.25, h * 0.32, 55, false);
-      setTimeout(() => spawnBurst(w * 0.75, h * 0.28, 55, false), 260);
-      setTimeout(() => spawnBurst(w * 0.5, h * 0.22, 70, true), 520);
-    }
-
-    function animateFx() {
-      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.gravity;
-        p.vx *= 0.985;
-        p.alpha -= p.decay;
-        p.rot += p.vRot;
-
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
+      function launchFireworksShow() {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => spawnBurst(null, null, 56), i * 320);
         }
-
-        fxCtx.save();
-        fxCtx.globalAlpha = p.alpha;
-        fxCtx.fillStyle = p.color;
-        if (p.isConfetti) {
-          fxCtx.translate(p.x, p.y);
-          fxCtx.rotate(p.rot);
-          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-        } else {
-          fxCtx.beginPath();
-          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          fxCtx.fill();
-        }
-        fxCtx.restore();
       }
 
-      if (particles.length > 0) {
-        requestAnimationFrame(animateFx);
-      } else {
-        fxRunning = false;
-      }
-    }
+      function loop() {
+        if (ctx && canvas) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+            p.rot += p.vrot;
 
-    // =========================================================================
-    // 9. IMAGE COMPRESSION FOR FIRESTORE (OFFSCREEN CANVAS)
-    // =========================================================================
-    function compressImage(file, maxWidth = 700, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
             }
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            if (p.shape === 'circle') {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size, -p.size * 0.5, p.size * 2, p.size);
+            }
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      loop();
+
+      return { spawnBurst, launchFireworksShow };
+    })();
+
+    // =========================================================================
+    // 9. RELATIVE PHOTO PATH HELPER (NO BASE64 IMAGE ENCODING)
+    // =========================================================================
+    function addPhotoByPath(rawPath, caption = '', previewUrl = '') {
+      const normalized = normalizePhotoPath(rawPath);
+      if (!normalized) return false;
+      if (state.photos.length >= 8) {
+        showToast('Maximum of 8 photos reached.', 'error');
+        return false;
+      }
+      state.photos.push({ path: normalized, caption, previewUrl });
+      return true;
     }
 
     // =========================================================================
     // 10. CREATOR STUDIO UI RENDERING & BINDINGS
     // =========================================================================
-    function applyTheme(themeName) {
-      document.body.setAttribute('data-theme', themeName || 'midnight-gold');
-      document.querySelectorAll('.theme-card').forEach((btn) => {
-        const active = btn.dataset.themeChoice === themeName;
-        btn.classList.toggle('border-amber-400', active);
-        btn.classList.toggle('bg-slate-900/80', active);
-        btn.classList.toggle('border-white/15', !active);
-      });
-    }
-
     function renderCreatorWishes() {
       const list = el('creatorWishesList');
       el('wishCountLabel').textContent = `${state.wishes.length} wish${state.wishes.length === 1 ? '' : 'es'}`;
       list.innerHTML = '';
       state.wishes.forEach((wish, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm';
-        row.innerHTML = `
-          <span class="text-slate-200 flex-1">${escapeHtml(wish)}</span>
-          <button type="button" data-del-wish="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1">✕</button>
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-200';
+        item.innerHTML = `
+          <span class="flex-1">${escapeHtml(wish)}</span>
+          <button type="button" data-wish-del="${idx}" class="text-rose-400 hover:text-rose-300 font-bold px-2 py-0.5">✕</button>
         `;
-        list.appendChild(row);
+        list.appendChild(item);
       });
-      list.querySelectorAll('[data-del-wish]').forEach((btn) => {
+      list.querySelectorAll('[data-wish-del]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.wishes.splice(Number(btn.dataset.delWish), 1);
+          state.wishes.splice(Number(btn.dataset.wishDel), 1);
           renderCreatorWishes();
         });
       });
@@ -1505,19 +1608,19 @@
         card.className = 'bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-start justify-between gap-2';
         card.innerHTML = `
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5 font-semibold text-sm text-white">
-              <span>${gift.emoji}</span>
+            <div class="text-sm font-bold text-white flex items-center gap-1.5">
+              <span>${escapeHtml(gift.emoji || '🎁')}</span>
               <span class="truncate">${escapeHtml(gift.title)}</span>
             </div>
             <p class="text-xs text-slate-400 mt-1 line-clamp-2">${escapeHtml(gift.message)}</p>
           </div>
-          <button type="button" data-del-gift="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-1.5 py-0.5 shrink-0">✕</button>
+          <button type="button" data-gift-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-1.5 py-0.5 shrink-0">✕</button>
         `;
         list.appendChild(card);
       });
-      list.querySelectorAll('[data-del-gift]').forEach((btn) => {
+      list.querySelectorAll('[data-gift-del]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.gifts.splice(Number(btn.dataset.delGift), 1);
+          state.gifts.splice(Number(btn.dataset.giftDel), 1);
           renderCreatorGifts();
         });
       });
@@ -1528,11 +1631,16 @@
       el('photoStorageBadge').textContent = `${state.photos.length} / 8 photos`;
       list.innerHTML = '';
       state.photos.forEach((photo, idx) => {
+        const src = getPhotoSrc(photo);
+        const fallback = getPhotoFallbackUrl(photo.path);
         const row = document.createElement('div');
         row.className = 'bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3';
         row.innerHTML = `
-          <img src="${photo.dataUrl}" alt="Memory ${idx + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-white/15" />
-          <input type="text" value="${escapeAttr(photo.caption || '')}" data-photo-cap="${idx}" placeholder="Add a caption..." class="flex-1 min-w-0 bg-slate-900/70 border border-white/15 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="Memory ${idx + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-white/15 bg-slate-900" />
+          <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+            <input type="text" value="${escapeAttr(photo.path || '')}" data-photo-path="${idx}" placeholder="photos/photo1.jpg" class="w-full bg-slate-900/80 border border-white/15 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <input type="text" value="${escapeAttr(photo.caption || '')}" data-photo-cap="${idx}" placeholder="Add a caption..." class="w-full bg-slate-900/70 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
           <div class="flex flex-col gap-1 shrink-0">
             <button type="button" data-photo-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1">✕</button>
           </div>
@@ -1540,6 +1648,17 @@
         list.appendChild(row);
       });
 
+      list.querySelectorAll('[data-photo-path]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const idx = Number(inp.dataset.photoPath);
+          const normalized = normalizePhotoPath(inp.value);
+          state.photos[idx].path = normalized;
+          state.photos[idx].previewUrl = '';
+          inp.value = normalized;
+          renderCreatorPhotos();
+          renderPhotoBackground(state);
+        });
+      });
       list.querySelectorAll('[data-photo-cap]').forEach((inp) => {
         inp.addEventListener('input', () => {
           state.photos[Number(inp.dataset.photoCap)].caption = inp.value;
@@ -1547,26 +1666,37 @@
       });
       list.querySelectorAll('[data-photo-del]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.photos.splice(Number(btn.dataset.photoDel), 1);
+          const idx = Number(btn.dataset.photoDel);
+          const removed = state.photos[idx];
+          if (removed && removed.previewUrl && removed.previewUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(removed.previewUrl);
+          }
+          state.photos.splice(idx, 1);
           renderCreatorPhotos();
           renderPhotoBackground(state);
         });
       });
     }
 
-    function hydrateCreatorForm() {
-      el('inputName').value = state.name;
-      el('inputDob').value = state.dob;
-      el('inputSender').value = state.sender;
-      el('inputShowAge').checked = state.showAge;
-      el('inputHeadline').value = state.headline;
-      el('inputLetter').value = state.letter;
+    function populateCreatorForm(data) {
+      state = {
+        ...JSON.parse(JSON.stringify(defaultState)),
+        ...JSON.parse(JSON.stringify(data || {}))
+      };
+
+      el('inputName').value = state.name || '';
+      el('inputDob').value = state.dob || '';
+      el('inputSender').value = state.sender || '';
+      el('inputShowAge').checked = state.showAge !== false;
+      el('inputHeadline').value = state.headline || '';
+      el('inputLetter').value = state.letter || '';
       el('inputBgOpacity').value = state.bgOpacity ?? 42;
       el('bgOpacityVal').textContent = `${state.bgOpacity ?? 42}%`;
       el('inputBgSpeed').value = state.bgSpeed || 'medium';
       el('inputBgStyle').value = state.bgStyle || 'polaroid';
-      el('inputMusicEnabled').checked = state.musicEnabled;
-      el('inputMusicTone').value = state.musicTone;
+      el('inputMusicEnabled').checked = state.musicEnabled !== false;
+      el('inputMusicTone').value = state.musicTone || 'musicbox';
+
       applyTheme(state.theme);
       updateDobPreview();
       renderCreatorWishes();
@@ -1575,24 +1705,38 @@
       renderPhotoBackground(state);
     }
 
-    function bindCreatorEvents() {
-      el('inputName').addEventListener('input', (e) => (state.name = e.target.value));
-      el('inputDob').addEventListener('change', (e) => {
-        state.dob = e.target.value;
-        updateDobPreview();
-      });
-      el('inputSender').addEventListener('input', (e) => (state.sender = e.target.value));
-      el('inputShowAge').addEventListener('change', (e) => (state.showAge = e.target.checked));
-      el('inputHeadline').addEventListener('input', (e) => (state.headline = e.target.value));
-      el('inputLetter').addEventListener('input', (e) => (state.letter = e.target.value));
-      el('inputMusicEnabled').addEventListener('change', (e) => (state.musicEnabled = e.target.checked));
-      el('inputMusicTone').addEventListener('change', (e) => (state.musicTone = e.target.value));
+    function collectCreatorData() {
+      state.name = el('inputName').value.trim();
+      state.dob = el('inputDob').value;
+      state.sender = el('inputSender').value.trim() || 'Someone Special';
+      state.showAge = el('inputShowAge').checked;
+      state.headline = el('inputHeadline').value.trim() || 'Wishing you the brightest year ahead!';
+      state.letter = el('inputLetter').value.trim() || 'Happy Birthday! May your day be filled with joy, laughter, and unforgettable memories.';
+      state.bgOpacity = Number(el('inputBgOpacity').value) || 42;
+      state.bgSpeed = el('inputBgSpeed').value || 'medium';
+      state.bgStyle = el('inputBgStyle').value || 'polaroid';
+      state.musicEnabled = el('inputMusicEnabled').checked;
+      state.musicTone = el('inputMusicTone').value || 'musicbox';
+      return JSON.parse(JSON.stringify(state));
+    }
 
-      // Background Customization Controls
+    function bindCreatorEvents() {
+      el('inputDob').addEventListener('change', updateDobPreview);
+      el('inputDob').addEventListener('input', updateDobPreview);
+
+      // Theme selection
+      document.querySelectorAll('.theme-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.theme = card.dataset.themeChoice;
+          applyTheme(state.theme);
+        });
+      });
+
+      // Background live controls
       el('inputBgOpacity').addEventListener('input', (e) => {
         state.bgOpacity = Number(e.target.value);
         el('bgOpacityVal').textContent = `${state.bgOpacity}%`;
-        el('photoBgLanes').style.setProperty('--photo-bg-opacity', String(state.bgOpacity / 100));
+        renderPhotoBackground(state);
       });
       el('inputBgSpeed').addEventListener('change', (e) => {
         state.bgSpeed = e.target.value;
@@ -1603,28 +1747,27 @@
         renderPhotoBackground(state);
       });
 
-      // Theme Picker
-      document.querySelectorAll('.theme-card').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.theme = btn.dataset.themeChoice;
-          applyTheme(state.theme);
-        });
-      });
-
       // Add Wish
-      el('btnAddWish').addEventListener('click', () => {
+      const handleAddWish = () => {
         const val = el('inputNewWish').value.trim();
         if (!val) return;
         state.wishes.push(val);
         el('inputNewWish').value = '';
         renderCreatorWishes();
+      };
+      el('btnAddWish').addEventListener('click', handleAddWish);
+      el('inputNewWish').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddWish();
+        }
       });
 
       // Add Gift
       el('btnAddGift').addEventListener('click', () => {
+        const emoji = el('inputGiftEmoji').value;
         const title = el('inputGiftTitle').value.trim();
         const message = el('inputGiftMessage').value.trim();
-        const emoji = el('inputGiftEmoji').value;
         if (!title || !message) {
           showToast('Please enter both a gift title and surprise message.', 'error');
           return;
@@ -1633,440 +1776,443 @@
         el('inputGiftTitle').value = '';
         el('inputGiftMessage').value = '';
         renderCreatorGifts();
+        showToast('Gift box added!', 'success');
       });
 
-      // Upload Photos
-      el('inputPhotos').addEventListener('change', async (e) => {
+      // Add Photo by Relative Path
+      const handleAddPhotoPath = () => {
+        const val = el('inputPhotoPath').value.trim();
+        if (!val) return;
+        if (addPhotoByPath(val)) {
+          el('inputPhotoPath').value = '';
+          renderCreatorPhotos();
+          renderPhotoBackground(state);
+          showToast(`Added ${normalizePhotoPath(val)}!`, 'success');
+        }
+      };
+      el('btnAddPhotoPath').addEventListener('click', handleAddPhotoPath);
+      el('inputPhotoPath').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddPhotoPath();
+        }
+      });
+
+      // Select Local Photos (Auto-fill photos/<filename> + Local Blob Preview, No Base64)
+      el('inputPhotos').addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
         const remaining = 8 - state.photos.length;
         if (remaining <= 0) {
           showToast('Maximum of 8 photos reached.', 'error');
+          e.target.value = '';
           return;
         }
         const toProcess = files.slice(0, remaining);
-        setLoading(true, 'Optimizing photos...');
-        try {
-          for (const file of toProcess) {
-            const dataUrl = await compressImage(file, 640, 0.68);
-            state.photos.push({ dataUrl, caption: '' });
+        let addedCount = 0;
+        for (const file of toProcess) {
+          const previewUrl = URL.createObjectURL(file);
+          if (addPhotoByPath(`photos/${file.name}`, '', previewUrl)) {
+            addedCount++;
           }
-          renderCreatorPhotos();
-          renderPhotoBackground(state);
-          showToast(`Added ${toProcess.length} photo${toProcess.length > 1 ? 's' : ''} to gallery & background!`, 'success');
-        } catch (err) {
-          console.error(err);
-          showToast('Could not process one of the images.', 'error');
-        } finally {
-          setLoading(false);
-          e.target.value = '';
         }
+        renderCreatorPhotos();
+        renderPhotoBackground(state);
+        showToast(`Linked ${addedCount} photo path${addedCount > 1 ? 's' : ''} (make sure they are in your photos/ folder).`, 'success');
+        e.target.value = '';
       });
 
       // Test Music
       el('btnTestMusic').addEventListener('click', () => {
-        if (musicPlayer.isPlaying) {
-          musicPlayer.stop();
-          el('btnTestMusic').textContent = '▶ Test';
-        } else {
-          musicPlayer.start(state.musicTone, false);
-          el('btnTestMusic').textContent = '⏹ Stop';
+        const tone = el('inputMusicTone').value;
+        musicPlayer.playPreview(tone);
+        showToast('Playing short preview...', 'info');
+      });
+
+      // Save & Create Shareable Link
+      el('btnSaveAndShare').addEventListener('click', () => {
+        const payload = collectCreatorData();
+        if (!payload.name) {
+          showToast("Please enter the birthday person's name.", 'error');
+          el('inputName').focus();
+          return;
         }
+        if (!payload.dob) {
+          showToast('Please select their date of birth.', 'error');
+          el('inputDob').focus();
+          return;
+        }
+
+        const shareUrl = buildShareUrl(payload);
+        el('shareRecipientName').textContent = payload.name;
+        el('shareUrlInput').value = shareUrl;
+        el('btnOpenLink').href = shareUrl;
+
+        const byteSize = new Blob([shareUrl]).size;
+        const kbSize = (byteSize / 1024).toFixed(2);
+        const sizeBadge = el('shareLinkSizeBadge');
+        const sizeTip = el('shareLinkSizeTip');
+        sizeBadge.textContent = `Link size: ${kbSize} KB (${shareUrl.length.toLocaleString()} chars)`;
+        if (byteSize > 4000) {
+          sizeBadge.className = 'font-mono font-semibold text-amber-300';
+          sizeTip.textContent = 'Short URL ready! Ensure your selected image files exist in the photos/ folder.';
+        } else {
+          sizeBadge.className = 'font-mono font-semibold text-emerald-300';
+          sizeTip.textContent = 'Ultra-short URL — no Base64 image data! Place your image files in the photos/ folder when sharing.';
+        }
+
+        const waText = encodeURIComponent(`🎉 I made a special birthday countdown surprise for you, ${payload.name}! Open it here: ${shareUrl}`);
+        el('btnShareWhatsApp').href = `https://wa.me/?text=${waText}`;
+
+        el('shareResultBanner').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Shareable link created!', 'success');
       });
 
-      // Preview 5-Second Countdown
-      el('btnTest5Sec').addEventListener('click', () => {
-        musicPlayer.stop();
-        isPreviewMode = true;
-        const testTarget = new Date(Date.now() + 5500);
-        showCountdownView(state, testTarget, true);
-      });
-
-      // Preview Unlocked Page
-      el('btnPreviewUnlocked').addEventListener('click', () => {
-        musicPlayer.stop();
-        isPreviewMode = true;
-        showCelebrationView(state, true);
-      });
-
-      // Save to Firestore & Generate Shareable Link
-      el('btnSaveAndShare').addEventListener('click', saveToFirestore);
-
-      // Copy Link (iframe-safe execCommand)
+      // Copy Link (iframe-safe execCommand fallback)
       el('btnCopyLink').addEventListener('click', () => {
-        const inp = el('shareUrlInput');
-        inp.select();
-        inp.setSelectionRange(0, 99999);
+        const input = el('shareUrlInput');
+        if (!input || !input.value) return;
+        input.select();
+        input.setSelectionRange(0, 99999);
         try {
           document.execCommand('copy');
-          showToast('Shareable link copied to clipboard!', 'success');
-        } catch {
-          showToast('Please copy the link from the text box.', 'info');
+          showToast('Link copied to clipboard!', 'success');
+        } catch (err) {
+          showToast('Select the link and press Ctrl+C / Cmd+C to copy.', 'info');
         }
       });
 
       // Create Another
       el('btnCreateNew').addEventListener('click', () => {
         el('shareResultBanner').classList.add('hidden');
-        state = structuredClone(defaultState);
-        hydrateCreatorForm();
+        populateCreatorForm(defaultState);
         showToast('Started a fresh birthday surprise!', 'info');
+      });
+
+      // Preview 5s Countdown
+      el('btnTest5Sec').addEventListener('click', () => {
+        const data = collectCreatorData();
+        if (!data.name) data.name = 'Maya';
+        startCountdownView(data, { isPreview: true, testSeconds: 5 });
+      });
+
+      // Preview Unlocked Celebration
+      el('btnPreviewUnlocked').addEventListener('click', () => {
+        const data = collectCreatorData();
+        if (!data.name) data.name = 'Maya';
+        startCelebrationView(data, { isPreview: true, skipOverlay: false });
       });
     }
 
     // =========================================================================
-    // 11. FIRESTORE SAVE & LOAD
+    // 11. RECIPIENT COUNTDOWN VIEW (LOCKED)
     // =========================================================================
-    async function saveToFirestore() {
-      if (!state.name.trim()) {
-        showToast("Please enter the birthday person's name.", 'error');
-        el('inputName').focus();
-        return;
-      }
-      if (!state.dob) {
-        showToast('Please select their Date of Birth.', 'error');
-        el('inputDob').focus();
-        return;
-      }
-      if (!db || !currentUser) {
-        showToast('Cloud storage is unavailable right now.', 'error');
-        return;
-      }
-
-      setLoading(true, 'Saving your birthday surprise...');
-      try {
-        const payload = {
-          ...state,
-          name: state.name.trim(),
-          sender: state.sender.trim() || 'Someone Special',
-          createdAt: Date.now()
-        };
-
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'birthdays');
-        const docRef = await addDoc(colRef, payload);
-
-        const shareUrl = `${window.location.origin}${window.location.pathname}?id=${docRef.id}`;
-        el('shareUrlInput').value = shareUrl;
-        el('shareRecipientName').textContent = payload.name;
-        el('btnOpenLink').href = shareUrl;
-
-        const waText = encodeURIComponent(`🎉 I made a special birthday countdown surprise for you, ${payload.name}! Open it here: ${shareUrl}`);
-        el('btnShareWhatsApp').href = `https://wa.me/?text=${waText}`;
-
-        el('shareResultBanner').classList.remove('hidden');
-        el('shareResultBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('Saved! Your shareable link is ready.', 'success');
-      } catch (err) {
-        console.error('Firestore save error:', err);
-        showToast('Failed to save. Try fewer photos if they are very large.', 'error');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    async function loadFromFirestore(docId) {
-      if (!db || !currentUser) {
-        showToast('Unable to connect to load this surprise.', 'error');
-        showCreatorView();
-        return;
-      }
-      setLoading(true, 'Opening birthday surprise...');
-      try {
-        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'birthdays', docId);
-        const snap = await getDoc(docRef);
-        if (!snap.exists()) {
-          showToast('This birthday link was not found. Create a new one!', 'error');
-          showCreatorView();
-          return;
-        }
-        const data = snap.data();
-        state = { ...structuredClone(defaultState), ...data };
-        applyTheme(state.theme);
-
-        const bInfo = computeBirthdayInfo(state.dob);
-        if (!bInfo || bInfo.isBirthdayToday) {
-          showCelebrationView(state, false);
-        } else {
-          showCountdownView(state, bInfo.targetDate, false);
-        }
-      } catch (err) {
-        console.error('Firestore load error:', err);
-        showToast('Error loading birthday surprise.', 'error');
-        showCreatorView();
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    // =========================================================================
-    // 12. VIEW SWITCHING: CREATOR, COUNTDOWN, CELEBRATION
-    // =========================================================================
-    function showCreatorView() {
-      clearInterval(countdownInterval);
-      musicPlayer.stop();
-      stopBalloons();
-      floatingMusicBtn.classList.add('hidden');
-      countdownView.classList.add('hidden');
-      celebrationView.classList.add('hidden');
-      creatorView.classList.remove('hidden');
-      applyTheme(state.theme);
-      renderPhotoBackground(state);
-    }
-
-    function showCountdownView(data, targetDate, preview = false) {
-      clearInterval(countdownInterval);
-      musicPlayer.stop();
-      stopBalloons();
-      floatingMusicBtn.classList.add('hidden');
-      creatorView.classList.add('hidden');
-      celebrationView.classList.add('hidden');
-      countdownView.classList.remove('hidden');
-      el('countdownPreviewBar').classList.toggle('hidden', !preview);
-
+    function startCountdownView(data, { isPreview = false, testSeconds = null } = {}) {
+      currentRecipientData = data;
       applyTheme(data.theme);
       renderPhotoBackground(data);
+      showView('countdown');
+
+      el('countdownPreviewBar').classList.toggle('hidden', !isPreview);
+      el('btnCustomizeFromCountdown').classList.toggle('hidden', isPreview);
       el('cdRecipientName').textContent = data.name || 'You';
 
-      if (preview) {
-        el('cdTargetDateText').textContent = 'Testing live 5-second countdown to automatic reveal...';
+      let targetMs;
+      if (testSeconds) {
+        targetMs = Date.now() + testSeconds * 1000;
+        el('cdTargetDateText').textContent = `Testing ${testSeconds}-second countdown — get ready for the reveal!`;
       } else {
-        const formatted = targetDate.toLocaleDateString(undefined, {
-          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-        });
-        el('cdTargetDateText').textContent = `Unlocks automatically on ${formatted} at 12:00 AM`;
+        const info = computeBirthdayInfo(data.dob);
+        if (!info || info.isTodayBirthday) {
+          startCelebrationView(data, { isPreview, skipOverlay: false });
+          return;
+        }
+        targetMs = info.targetDate.getTime();
+        el('cdTargetDateText').textContent = `Unlocks automatically on ${info.formattedTarget} at midnight`;
       }
 
+      const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+
       const tick = () => {
-        const diff = targetDate.getTime() - Date.now();
-        if (diff <= 0) {
-          clearInterval(countdownInterval);
+        const remaining = targetMs - Date.now();
+        if (remaining <= 0) {
+          clearInterval(activeCountdownInterval);
+          activeCountdownInterval = null;
           el('cdDays').textContent = '00';
           el('cdHours').textContent = '00';
           el('cdMinutes').textContent = '00';
           el('cdSeconds').textContent = '00';
-          // Automatic transition to celebration!
-          setTimeout(() => showCelebrationView(data, preview), 450);
+          startCelebrationView(data, { isPreview, skipOverlay: false });
           return;
         }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
+        const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+        const seconds = Math.floor((remaining / 1000) % 60);
 
-        el('cdDays').textContent = String(days).padStart(2, '0');
-        el('cdHours').textContent = String(hours).padStart(2, '0');
-        el('cdMinutes').textContent = String(minutes).padStart(2, '0');
-        el('cdSeconds').textContent = String(seconds).padStart(2, '0');
+        el('cdDays').textContent = pad(days);
+        el('cdHours').textContent = pad(hours);
+        el('cdMinutes').textContent = pad(minutes);
+        el('cdSeconds').textContent = pad(seconds);
       };
 
       tick();
-      countdownInterval = setInterval(tick, 250);
+      activeCountdownInterval = setInterval(tick, 250);
     }
 
-    function showCelebrationView(data, preview = false) {
-      clearInterval(countdownInterval);
-      creatorView.classList.add('hidden');
-      countdownView.classList.add('hidden');
-      celebrationView.classList.remove('hidden');
-      el('celebrationPreviewBar').classList.toggle('hidden', !preview);
+    // =========================================================================
+    // 12. RECIPIENT CELEBRATION VIEW (UNLOCKED)
+    // =========================================================================
+    function openLightbox(src, caption) {
+      el('lightboxImg').src = src;
+      el('lightboxCaption').textContent = caption || '';
+      el('lightboxModal').classList.remove('hidden');
+    }
 
+    function closeLightbox() {
+      el('lightboxModal').classList.add('hidden');
+      el('lightboxImg').src = '';
+    }
+
+    function startCelebrationView(data, { isPreview = false, skipOverlay = false } = {}) {
+      currentRecipientData = data;
       applyTheme(data.theme);
       renderPhotoBackground(data);
+      showView('celebration');
       startBalloons();
-      candlesBlown = false;
-      relightCandlesUI();
 
-      // Hero & Overlay
+      el('celebrationPreviewBar').classList.toggle('hidden', !isPreview);
+      el('btnCustomizeFromCelebration').classList.toggle('hidden', isPreview);
+
       const name = data.name || 'Friend';
       el('overlayName').textContent = name;
       el('celName').textContent = name;
       el('celHeadline').textContent = data.headline || 'Wishing you the brightest year ahead!';
+      el('celLetterBody').textContent = data.letter || 'Happy Birthday! May your year be filled with joy and laughter.';
+      el('celSenderName').textContent = data.sender || 'Someone Special';
 
-      const bInfo = computeBirthdayInfo(data.dob);
+      // Turning age badge
+      const info = computeBirthdayInfo(data.dob);
       const ageBadge = el('celAgeBadge');
-      if (data.showAge && bInfo && bInfo.turningAge > 0) {
-        ageBadge.innerHTML = `<span>🎉</span> Happy ${ordinal(bInfo.turningAge)} Birthday!`;
+      if (data.showAge && info && info.turningAge) {
+        ageBadge.innerHTML = `<span>🎂</span> Cheers to Turning ${info.turningAge}!`;
       } else {
         ageBadge.innerHTML = `<span>🎉</span> Celebrating You Today`;
       }
 
-      // Photos Gallery
+      // Render Photo Memories Gallery
       const photosSec = el('photosSection');
       const photosGrid = el('celPhotosGrid');
       photosGrid.innerHTML = '';
       if (data.photos && data.photos.length > 0) {
         photosSec.classList.remove('hidden');
         data.photos.forEach((p, i) => {
+          const src = getPhotoSrc(p);
+          const fallback = getPhotoFallbackUrl(p.path);
           const card = document.createElement('button');
           card.type = 'button';
           card.className = 'glass rounded-2xl p-3 text-left group hover:scale-[1.02] transition overflow-hidden';
           card.innerHTML = `
             <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-3">
-              <img src="${p.dataUrl}" alt="${escapeAttr(p.caption || 'Birthday memory')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src="${escapeAttr(src)}" onerror="this.onerror=null;this.src='${escapeAttr(fallback)}';" alt="${escapeAttr(p.caption || 'Birthday memory')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <p class="text-xs sm:text-sm text-slate-200 font-medium px-1">${escapeHtml(p.caption || `Memory #${i + 1}`)}</p>
           `;
-          card.addEventListener('click', () => openLightbox(p.dataUrl, p.caption || ''));
+          card.addEventListener('click', () => openLightbox(src, p.caption || ''));
           photosGrid.appendChild(card);
         });
       } else {
         photosSec.classList.add('hidden');
       }
 
-      // Interactive Presents
+      // Render Interactive Birthday Presents
       const giftsSec = el('giftsSection');
       const giftsGrid = el('celGiftsGrid');
+      const jumpBtn = el('jumpToGiftsBtn');
       giftsGrid.innerHTML = '';
       if (data.gifts && data.gifts.length > 0) {
         giftsSec.classList.remove('hidden');
-        el('jumpToGiftsBtn').classList.remove('hidden');
+        if (jumpBtn) jumpBtn.classList.remove('hidden');
         data.gifts.forEach((gift) => {
-          const box = document.createElement('div');
-          box.className = 'glass rounded-2xl p-6 text-center cursor-pointer gift-closed transition hover:bg-white/10 flex flex-col items-center justify-center min-h-[190px]';
+          const box = document.createElement('button');
+          box.type = 'button';
+          box.className = 'gift-closed glass rounded-2xl p-6 text-center transition hover:border-amber-400/50 flex flex-col items-center justify-center min-h-[190px]';
           box.innerHTML = `
-            <div class="text-5xl mb-3 transition-transform duration-300">${gift.emoji || '🎁'}</div>
-            <p class="font-display text-lg font-bold text-white mb-1">Tap to Unwrap</p>
-            <p class="text-xs accent-text font-semibold">A surprise awaits inside</p>
+            <div class="text-5xl mb-3">${escapeHtml(gift.emoji || '🎁')}</div>
+            <h3 class="font-display text-lg font-bold text-white mb-1">${escapeHtml(gift.title)}</h3>
+            <span class="text-xs accent-text font-semibold uppercase tracking-wider mt-1">Tap to Unwrap ✨</span>
           `;
           let opened = false;
-          box.addEventListener('click', (ev) => {
+          box.addEventListener('click', (e) => {
             if (opened) return;
             opened = true;
-            box.classList.remove('gift-closed', 'cursor-pointer');
-            box.classList.add('border-amber-400/50', 'bg-white/10', 'animate-pop');
+            box.classList.remove('gift-closed');
+            box.classList.add('border-amber-400/60', 'animate-pop');
             const rect = box.getBoundingClientRect();
-            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, true);
+            fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
             box.innerHTML = `
-              <div class="text-3xl mb-2">${gift.emoji || '🎁'}</div>
-              <h3 class="font-display text-xl font-bold accent-text mb-2">${escapeHtml(gift.title)}</h3>
-              <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(gift.message)}</p>
+              <div class="text-3xl mb-2">🎉</div>
+              <h3 class="font-display text-lg font-bold accent-text mb-2">${escapeHtml(gift.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(gift.message)}</p>
             `;
           });
           giftsGrid.appendChild(box);
         });
       } else {
         giftsSec.classList.add('hidden');
-        el('jumpToGiftsBtn').classList.add('hidden');
+        if (jumpBtn) jumpBtn.classList.add('hidden');
       }
 
-      // Letter & Wishes
-      el('celLetterBody').textContent = data.letter || 'Wishing you a truly wonderful birthday!';
-      el('celSenderName').textContent = data.sender || 'Someone Special';
-
+      // Render Short Wish Cards
       const wishesGrid = el('celWishesGrid');
       wishesGrid.innerHTML = '';
-      (data.wishes || []).forEach((w) => {
-        const card = document.createElement('div');
-        card.className = 'glass rounded-2xl p-4 text-sm text-slate-200 leading-relaxed border-l-4 accent-border';
-        card.textContent = w;
-        wishesGrid.appendChild(card);
+      const wishes = Array.isArray(data.wishes) && data.wishes.length > 0
+        ? data.wishes
+        : ['Wishing you a magical year filled with joy and bright moments! ✨'];
+      wishes.forEach((wish) => {
+        const wCard = document.createElement('div');
+        wCard.className = 'glass rounded-2xl p-4 sm:p-5 text-sm text-slate-100 leading-relaxed flex items-start gap-3';
+        wCard.innerHTML = `<span class="text-lg shrink-0">🌟</span><span>${escapeHtml(wish)}</span>`;
+        wishesGrid.appendChild(wCard);
       });
 
-      // Show Tap-to-Open Overlay to cleanly unlock Web Audio API & launch fireworks
-      el('tapToOpenOverlay').classList.remove('hidden');
-      floatingMusicBtn.classList.toggle('hidden', !data.musicEnabled);
-    }
-
-    // =========================================================================
-    // 13. CELEBRATION INTERACTIONS (OVERLAY, CAKE, LIGHTBOX, MUSIC)
-    // =========================================================================
-    el('btnOpenSurprise').addEventListener('click', () => {
-      el('tapToOpenOverlay').classList.add('hidden');
-      launchFireworksShow();
-      if (state.musicEnabled) {
-        musicPlayer.start(state.musicTone || 'musicbox', true);
-      }
-    });
-
-    el('btnLaunchFireworks').addEventListener('click', launchFireworksShow);
-
-    floatingMusicBtn.addEventListener('click', () => {
-      musicPlayer.toggle(state.musicTone || 'musicbox');
-    });
-
-    el('btnExitCountdownPreview').addEventListener('click', showCreatorView);
-    el('btnExitCelebrationPreview').addEventListener('click', showCreatorView);
-
-    // Interactive Cake
-    function relightCandlesUI() {
-      document.querySelectorAll('.candle-flame').forEach((f) => (f.style.display = 'block'));
+      // Reset interactive cake candles
+      const flames = document.querySelectorAll('.candle-flame');
+      flames.forEach((f) => { f.style.display = ''; });
       el('cakePromptText').textContent = 'Tap the candles below to blow them out';
       el('btnRelightCandles').classList.add('hidden');
-    }
 
-    el('interactiveCake').addEventListener('click', () => {
-      if (candlesBlown) return;
-      candlesBlown = true;
-      document.querySelectorAll('.candle-flame').forEach((f) => (f.style.display = 'none'));
-      el('cakePromptText').textContent = '🎉 Yay! May your birthday wish come true!';
-      el('btnRelightCandles').classList.remove('hidden');
-      const rect = el('interactiveCake').getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + 40, 60, true);
-    });
-
-    el('btnRelightCandles').addEventListener('click', () => {
-      candlesBlown = false;
-      relightCandlesUI();
-    });
-
-    // Lightbox
-    function openLightbox(src, caption) {
-      el('lightboxImg').src = src;
-      el('lightboxCaption').textContent = caption;
-      el('lightboxModal').classList.remove('hidden');
-    }
-    el('btnCloseLightbox').addEventListener('click', () => el('lightboxModal').classList.add('hidden'));
-    el('lightboxModal').addEventListener('click', (e) => {
-      if (e.target === el('lightboxModal')) el('lightboxModal').classList.add('hidden');
-    });
-
-    // =========================================================================
-    // 14. UTILITIES
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, '&#39;');
-    }
-    function ordinal(n) {
-      const s = ['th', 'st', 'nd', 'rd'];
-      const v = n % 100;
-      return n + (s[(v - 20) % 10] || s[v] || s[0]);
-    }
-
-    // =========================================================================
-    // 15. BOOTSTRAP
-    // =========================================================================
-    async function boot() {
-      createStarfield();
-      bindCreatorEvents();
-
-      // Set a sensible default DOB (10 days from today, 24 years ago) so creator can test immediately
-      const d = new Date();
-      d.setDate(d.getDate() + 10);
-      const yyyy = d.getFullYear() - 24;
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      state.dob = `${yyyy}-${mm}-${dd}`;
-      hydrateCreatorForm();
-
-      await initFirebase();
-
-      const params = new URLSearchParams(window.location.search);
-      const sharedId = params.get('id');
-      if (sharedId) {
-        await loadFromFirestore(sharedId);
+      // Show Floating Music Button & Tap-to-Open Overlay
+      const floatBtn = el('floatingMusicBtn');
+      musicPlayer.setTone(data.musicTone || 'musicbox');
+      if (data.musicEnabled !== false) {
+        floatBtn.classList.remove('hidden');
       } else {
-        showCreatorView();
+        floatBtn.classList.add('hidden');
+      }
+
+      const overlay = el('tapToOpenOverlay');
+      if (skipOverlay) {
+        overlay.classList.add('hidden');
+        fxEngine.launchFireworksShow();
+      } else {
+        overlay.classList.remove('hidden');
       }
     }
 
-    window.addEventListener('DOMContentLoaded', boot);
+    // =========================================================================
+    // 13. GLOBAL INTERACTIVE BINDINGS & INITIALIZATION
+    // =========================================================================
+    function bindGlobalEvents() {
+      // Tap to Open Surprise Overlay
+      el('btnOpenSurprise').addEventListener('click', () => {
+        el('tapToOpenOverlay').classList.add('hidden');
+        fxEngine.launchFireworksShow();
+        if (currentRecipientData && currentRecipientData.musicEnabled !== false) {
+          musicPlayer.start(currentRecipientData.musicTone || 'musicbox');
+        }
+      });
+
+      // Floating Music Button
+      el('floatingMusicBtn').addEventListener('click', () => {
+        musicPlayer.toggle();
+      });
+
+      // Launch Fireworks Button
+      el('btnLaunchFireworks').addEventListener('click', () => {
+        fxEngine.launchFireworksShow();
+      });
+
+      // Interactive Cake Candles
+      const blowOutCandles = () => {
+        const flames = document.querySelectorAll('.candle-flame');
+        let anyLit = false;
+        flames.forEach((f) => {
+          if (f.style.display !== 'none') {
+            f.style.display = 'none';
+            anyLit = true;
+          }
+        });
+        if (anyLit) {
+          el('cakePromptText').textContent = '🎉 Yay! Your birthday wish is on its way!';
+          el('btnRelightCandles').classList.remove('hidden');
+          fxEngine.launchFireworksShow();
+          showToast('Wish made! Happy Birthday! 🎂', 'success');
+        }
+      };
+
+      el('interactiveCake').addEventListener('click', blowOutCandles);
+      el('interactiveCake').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          blowOutCandles();
+        }
+      });
+
+      el('btnRelightCandles').addEventListener('click', () => {
+        document.querySelectorAll('.candle-flame').forEach((f) => { f.style.display = ''; });
+        el('cakePromptText').textContent = 'Tap the candles below to blow them out';
+        el('btnRelightCandles').classList.add('hidden');
+      });
+
+      // Lightbox Close
+      el('btnCloseLightbox').addEventListener('click', closeLightbox);
+      el('lightboxModal').addEventListener('click', (e) => {
+        if (e.target === el('lightboxModal')) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Preview Return Buttons
+      el('btnExitCountdownPreview').addEventListener('click', () => {
+        showView('creator');
+        renderPhotoBackground(state);
+      });
+      el('btnExitCelebrationPreview').addEventListener('click', () => {
+        showView('creator');
+        renderPhotoBackground(state);
+      });
+
+      // Customize / Create Your Own Buttons (from shared recipient views)
+      const openStudioWithCurrent = () => {
+        if (currentRecipientData) {
+          populateCreatorForm(currentRecipientData);
+        }
+        showView('creator');
+      };
+      el('btnCustomizeFromCountdown').addEventListener('click', openStudioWithCurrent);
+      el('btnCustomizeFromCelebration').addEventListener('click', openStudioWithCurrent);
+    }
+
+    function initApp() {
+      try {
+        createStarfield();
+        bindCreatorEvents();
+        bindGlobalEvents();
+
+        const sharedData = parseShareUrl();
+        if (sharedData) {
+          populateCreatorForm(sharedData);
+          const info = computeBirthdayInfo(sharedData.dob);
+          if (!info || info.isTodayBirthday) {
+            startCelebrationView(sharedData, { isPreview: false, skipOverlay: false });
+          } else {
+            startCountdownView(sharedData, { isPreview: false });
+          }
+        } else {
+          populateCreatorForm(defaultState);
+          showView('creator');
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showView('creator');
+        showToast('Recovered from a loading error. Studio is ready!', 'info');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
