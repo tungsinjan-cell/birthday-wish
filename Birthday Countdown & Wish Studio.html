@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise Studio & Countdown</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-from: #0f172a;
+      --bg-via: #1e1b4b;
+      --bg-to: #090d16;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.22);
+      --accent-text: #fde68a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --glow: rgba(245, 158, 11, 0.35);
+    }
+
+    body[data-theme="midnight-gold"] {
+      --bg-from: #0b1120;
+      --bg-via: #1e1b4b;
+      --bg-to: #090d16;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.2);
+      --accent-text: #fde68a;
+      --glow: rgba(245, 158, 11, 0.35);
+    }
+
+    body[data-theme="rose-velvet"] {
+      --bg-from: #2a0a18;
+      --bg-via: #4c1130;
+      --bg-to: #16050d;
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.22);
+      --accent-text: #fecdd3;
+      --glow: rgba(251, 113, 133, 0.38);
+    }
+
+    body[data-theme="starry-lavender"] {
+      --bg-from: #150e2b;
+      --bg-via: #2e1065;
+      --bg-to: #0c081a;
+      --accent: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.22);
+      --accent-text: #e9d5ff;
+      --glow: rgba(192, 132, 252, 0.38);
+    }
+
+    body[data-theme="emerald-glow"] {
+      --bg-from: #042019;
+      --bg-via: #064e3b;
+      --bg-to: #02120e;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.22);
+      --accent-text: #a7f3d0;
+      --glow: rgba(52, 211, 153, 0.35);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, var(--bg-via), var(--bg-from) 55%, var(--bg-to) 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Glassmorphism Panels */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .glass-strong {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-text));
+      color: #0f172a;
+      box-shadow: 0 8px 24px var(--glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .accent-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 30px var(--glow);
+    }
+
+    .accent-btn:active {
+      transform: translateY(0);
+    }
+
+    .accent-text {
+      color: var(--accent-text);
+    }
+
+    .accent-border {
+      border-color: var(--accent);
+    }
+
+    /* Ambient Floating Particles & Balloons */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.75; }
+      88% { opacity: 0.75; }
+      100% {
+        transform: translateY(-15vh) translateX(24px) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-balloon {
+      position: fixed;
+      bottom: -10vh;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .star-dot {
+      position: fixed;
+      border-radius: 9999px;
+      background: #ffffff;
+      pointer-events: none;
+      z-index: 1;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    /* Gift Box Wiggle & Reveal */
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.03); }
+      40% { transform: rotate(4deg) scale(1.04); }
+      60% { transform: rotate(-3deg) scale(1.03); }
+      80% { transform: rotate(2deg) scale(1.02); }
+    }
+
+    .gift-closed:hover {
+      animation: wiggle 0.65s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 1; }
+    }
+
+    .candle-flame {
+      animation: flicker 0.35s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.35); }
+
+    /* Fireworks & Confetti Fullscreen Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ========================================================= */
+    /* STITCHED MULTI-PHOTO ANIMATED SCROLL-DOWN BACKGROUND      */
+    /* ========================================================= */
+    #photoBgWrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #photoBgLanes {
+      position: absolute;
+      inset: -4vh -2vw;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0 12px;
+      opacity: var(--photo-bg-opacity, 0.42);
+      transition: opacity 0.35s ease;
+      will-change: transform;
+    }
+
+    @media (min-width: 768px) {
+      #photoBgLanes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        padding: 0 24px;
+      }
+    }
+
+    .photo-lane {
+      position: relative;
+      height: 108vh;
+      overflow: hidden;
+    }
+
+    .photo-lane-track {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      will-change: transform;
+      animation-name: scrollDownLane;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes scrollDownLane {
+      0% { transform: translate3d(0, -50%, 0); }
+      100% { transform: translate3d(0, 0%, 0); }
+    }
+
+    /* Stitched Polaroid Frame Style */
+    .bg-photo-tile {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .bg-style-polaroid .bg-photo-tile {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 8px 24px 8px;
+      border: 1.5px dashed rgba(15, 23, 42, 0.28);
+      outline: 1px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 3px;
+    }
+
+    .bg-style-polaroid .bg-photo-tile:nth-child(odd) {
+      transform: rotate(-2deg);
+    }
+
+    .bg-style-polaroid .bg-photo-tile:nth-child(even) {
+      transform: rotate(2deg);
+    }
+
+    .bg-style-polaroid .bg-photo-tile::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Seamless Mosaic Frame Style */
+    .bg-style-mosaic .bg-photo-tile {
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transform: none !important;
+    }
+
+    .bg-photo-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .bg-style-mosaic .bg-photo-img {
+      border-radius: 15px;
+    }
+
+    /* Artistic Placeholder Memory Card when no photos uploaded */
+    .bg-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Theme-Tinted Translucent Gradient & Vignette Overlay for Readability */
+    #photoBgOverlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(9, 13, 22, 0.35) 0%, rgba(9, 13, 22, 0.78) 100%),
+        linear-gradient(180deg, var(--bg-from) 0%, transparent 18%, transparent 82%, var(--bg-to) 100%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body data-theme="midnight-gold" class="antialiased selection:bg-amber-400/30 selection:text-white">
+
+  <!-- Stitched Multi-Photo Animated Scroll-Down Background -->
+  <div id="photoBgWrapper" aria-hidden="true">
+    <div id="photoBgLanes" class="bg-style-polaroid"></div>
+    <div id="photoBgOverlay"></div>
+  </div>
+
+  <!-- Background Starfield & Floating Balloons Containers -->
+  <div id="starfield" aria-hidden="true"></div>
+  <div id="balloonLayer" aria-hidden="true"></div>
+
+  <!-- Fullscreen Fireworks & Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Global Loading Overlay -->
+  <div id="loadingOverlay" class="fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center gap-4 hidden">
+    <div class="w-12 h-12 rounded-full border-4 border-white/15 border-t-amber-400 animate-spin"></div>
+    <p id="loadingText" class="text-sm font-medium text-slate-200 tracking-wide">Loading birthday surprise...</p>
+  </div>
+
+  <!-- Floating Music Control (Visible in Celebration Mode) -->
+  <button id="floatingMusicBtn" class="hidden fixed bottom-5 right-5 z-[60] glass-strong px-4 py-3 rounded-full flex items-center gap-2.5 text-sm font-semibold text-white shadow-2xl hover:scale-105 transition">
+    <span id="musicIcon" class="text-lg">🎵</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CREATOR STUDIO                                    -->
+  <!-- ========================================================= -->
+  <main id="creatorView" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 hidden">
+    <!-- Top Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-semibold accent-text mb-3">
+          <span>✨</span> Birthday Countdown & Wish Studio
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Craft a Magical Birthday Surprise
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">
+          Set their date of birth, add photos, wishes, and interactive gifts, then share a private link that counts down to midnight and unlocks automatically.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btnTest5Sec" type="button" class="glass px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white hover:bg-white/15 transition flex items-center gap-2">
+          <span>⏱️</span> Test 5s Countdown
+        </button>
+        <button id="btnPreviewUnlocked" type="button" class="glass px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold accent-text hover:bg-white/15 transition flex items-center gap-2">
+          <span>🎉</span> Preview Unlocked
+        </button>
+      </div>
+    </header>
+
+    <!-- Shareable Link Banner (Shown after saving) -->
+    <section id="shareResultBanner" class="hidden glass-strong rounded-2xl p-5 sm:p-6 mb-8 border border-emerald-400/40 animate-pop">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-emerald-300 font-semibold text-sm mb-1">
+            <span>✅</span> Your Birthday Surprise Link is Ready!
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Send this link to <span id="shareRecipientName" class="font-semibold text-white"></span>. If it's before their birthday, they'll see the live countdown!
+          </p>
+        </div>
+        <button id="btnCreateNew" type="button" class="text-xs font-semibold text-slate-300 hover:text-white underline self-start sm:self-center">
+          Create Another
+        </button>
+      </div>
+      <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+        <input id="shareUrlInput" type="text" readonly class="flex-1 bg-slate-900/80 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-amber-200 font-mono focus:outline-none" />
+        <button id="btnCopyLink" type="button" class="accent-btn px-5 py-3 rounded-xl text-sm font-bold whitespace-nowrap flex items-center justify-center gap-2">
+          <span>📋</span> Copy Link
+        </button>
+        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-3 rounded-xl text-sm font-bold whitespace-nowrap flex items-center justify-center gap-2 transition">
+          <span>💬</span> WhatsApp
+        </a>
+        <a id="btnOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="glass hover:bg-white/15 text-white px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 transition">
+          <span>🔗</span> Open
+        </a>
+      </div>
+    </section>
+
+    <!-- Creator Form Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column (Main Details & Wishes) -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- 1. Recipient Details -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎂</span> 1. Recipient & Countdown Date
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Birthday Person's Name *</label>
+              <input id="inputName" type="text" placeholder="e.g., Maya" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Date of Birth *</label>
+              <input id="inputDob" type="date" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">From (Your Name)</label>
+              <input id="inputSender" type="text" placeholder="e.g., Alex" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="flex items-end pb-1">
+              <label class="flex items-center gap-3 cursor-pointer select-none glass px-4 py-3 rounded-xl w-full">
+                <input id="inputShowAge" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded" />
+                <span class="text-sm text-slate-200 font-medium">Show turning age badge</span>
+              </label>
+            </div>
+          </div>
+          <!-- Smart Next Birthday Preview Pill -->
+          <div id="dobPreviewPill" class="mt-4 text-xs text-slate-300 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 flex items-center gap-2">
+            <span>📅</span> <span id="dobPreviewText">Enter a date of birth to calculate the next birthday countdown.</span>
+          </div>
+        </section>
+
+        <!-- 2. Main Greeting & Heartfelt Letter -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>💌</span> 2. Greeting & Heartfelt Letter
+          </h2>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Celebration Headline</label>
+              <input id="inputHeadline" type="text" placeholder="Wishing you the brightest year ahead!" class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Personal Birthday Letter</label>
+              <textarea id="inputLetter" rows="4" placeholder="Write something heartfelt that they'll read when the countdown hits zero..." class="w-full bg-slate-900/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Wish Cards -->
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Short Wish Cards</label>
+              <span class="text-xs text-slate-400" id="wishCountLabel">0 wishes</span>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <input id="inputNewWish" type="text" placeholder="Add a short wish (e.g., Endless adventures & laughter!)" class="flex-1 bg-slate-900/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+              <button id="btnAddWish" type="button" class="glass hover:bg-white/15 px-4 py-2.5 rounded-xl text-sm font-semibold accent-text whitespace-nowrap transition">
+                + Add
+              </button>
+            </div>
+            <div id="creatorWishesList" class="flex flex-col gap-2"></div>
+          </div>
+        </section>
+
+        <!-- 3. Interactive Birthday Presents -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+              <span>🎁</span> 3. Virtual Birthday Presents
+            </h2>
+            <span class="text-xs text-slate-400" id="giftCountLabel">0 gifts</span>
+          </div>
+          <p class="text-xs text-slate-300 mb-4">
+            Add wrapped gift boxes that burst with confetti when tapped to reveal a surprise message, voucher, or link.
+          </p>
+
+          <!-- Add Gift Form -->
+          <div class="bg-slate-900/50 border border-white/10 rounded-xl p-4 space-y-3 mb-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Box Style</label>
+                <select id="inputGiftEmoji" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
+                  <option value="🎁">🎁 Classic Gift</option>
+                  <option value="🎀">🎀 Ribbon Box</option>
+                  <option value="💎">💎 Treasure</option>
+                  <option value="🎟️">🎟️ Golden Ticket</option>
+                  <option value="💐">💐 Bouquet</option>
+                  <option value="✈️">✈️ Trip Surprise</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Gift Title</label>
+                <input id="inputGiftTitle" type="text" placeholder="e.g., Dinner on Me!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Hidden Surprise Message / Voucher Code</label>
+              <textarea id="inputGiftMessage" rows="2" placeholder="Redeemable anytime for your favorite restaurant + dessert!" class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+            </div>
+            <button id="btnAddGift" type="button" class="w-full sm:w-auto glass hover:bg-white/15 px-4 py-2 rounded-xl text-xs font-semibold accent-text transition">
+              + Add Gift Box
+            </button>
+          </div>
+
+          <div id="creatorGiftsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+      </div>
+
+      <!-- Right Column (Theme, Photos, Music, Save) -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+
+        <!-- 4. Theme Picker -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎨</span> 4. Aesthetic Theme
+          </h2>
+          <div class="grid grid-cols-2 gap-3" id="themePicker">
+            <button type="button" data-theme-choice="midnight-gold" class="theme-card p-3 rounded-xl border border-amber-400 bg-slate-900/70 text-left transition hover:scale-[1.02]">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-950 to-amber-400 border border-white/30"></span>
+                <span class="text-xs font-bold text-white">Midnight Gold</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Starry &amp; timeless</p>
+            </button>
+            <button type="button" data-theme-choice="rose-velvet" class="theme-card p-3 rounded-xl border border-white/15 bg-slate-900/50 text-left transition hover:scale-[1.02]">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-950 to-rose-400 border border-white/30"></span>
+                <span class="text-xs font-bold text-white">Rose Velvet</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Warm &amp; romantic</p>
+            </button>
+            <button type="button" data-theme-choice="starry-lavender" class="theme-card p-3 rounded-xl border border-white/15 bg-slate-900/50 text-left transition hover:scale-[1.02]">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-purple-950 to-purple-400 border border-white/30"></span>
+                <span class="text-xs font-bold text-white">Starry Lavender</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Dreamy &amp; magical</p>
+            </button>
+            <button type="button" data-theme-choice="emerald-glow" class="theme-card p-3 rounded-xl border border-white/15 bg-slate-900/50 text-left transition hover:scale-[1.02]">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-950 to-emerald-400 border border-white/30"></span>
+                <span class="text-xs font-bold text-white">Emerald Glow</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Lush &amp; vibrant</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Photo Memories Uploader -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+              <span>📸</span> 5. Photo Memories &amp; Background
+            </h2>
+            <span id="photoStorageBadge" class="text-[11px] text-slate-400">0 / 8 photos</span>
+          </div>
+          <p class="text-xs text-slate-300 mb-4">
+            Your uploaded photos automatically stitch together into the animated scrolling background across every section and appear in the photo gallery.
+          </p>
+
+          <label class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-white/20 hover:border-amber-400/70 rounded-xl p-5 cursor-pointer bg-white/[0.02] hover:bg-white/[0.05] transition mb-4">
+            <span class="text-2xl">🖼️</span>
+            <span class="text-xs font-semibold text-white">Tap to Upload Photos</span>
+            <span class="text-[11px] text-slate-400">JPG, PNG, WebP (up to 8 photos)</span>
+            <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <div id="creatorPhotosList" class="flex flex-col gap-3 mb-5"></div>
+
+          <!-- Animated Background Customization Controls -->
+          <div class="pt-4 border-t border-white/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider accent-text">✨ Scrolling Background Style</span>
+            </div>
+
+            <!-- Opacity Slider -->
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="inputBgOpacity" class="text-slate-300 font-medium">Background Visibility</label>
+                <span id="bgOpacityVal" class="font-mono text-amber-300 font-semibold">42%</span>
+              </div>
+              <input id="inputBgOpacity" type="range" min="15" max="75" value="42" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <!-- Speed & Frame Style -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputBgSpeed" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Scroll Speed</label>
+                <select id="inputBgSpeed" class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="slow">🐢 Slow &amp; Dreamy</option>
+                  <option value="medium" selected>✨ Medium</option>
+                  <option value="lively">⚡ Lively</option>
+                </select>
+              </div>
+              <div>
+                <label for="inputBgStyle" class="block text-[11px] font-semibold uppercase text-slate-400 mb-1">Frame Style</label>
+                <select id="inputBgStyle" class="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="polaroid" selected>📌 Stitched Polaroid</option>
+                  <option value="mosaic">🧩 Seamless Mosaic</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Music Settings -->
+        <section class="glass rounded-2xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <span>🎵</span> 6. Background Music
+          </h2>
+          <div class="space-y-4">
+            <label class="flex items-center justify-between cursor-pointer glass px-4 py-3 rounded-xl">
+              <span class="text-sm font-medium text-slate-200">Play "Happy Birthday" on reveal</span>
+              <input id="inputMusicEnabled" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+            </label>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Instrument Tone</label>
+              <div class="flex gap-2">
+                <select id="inputMusicTone" class="flex-1 bg-slate-900/70 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
+                  <option value="musicbox">✨ Soft Music Box</option>
+                  <option value="piano">🎹 Warm Electric Piano</option>
+                  <option value="chimes">🔔 Gentle Chimes</option>
+                </select>
+                <button id="btnTestMusic" type="button" class="glass hover:bg-white/15 px-4 py-2.5 rounded-xl text-xs font-semibold accent-text whitespace-nowrap transition">
+                  ▶ Test
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Save & Generate Link CTA -->
+        <section class="glass-strong rounded-2xl p-5 sm:p-6 border border-white/20">
+          <button id="btnSaveAndShare" type="button" class="accent-btn w-full py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2">
+            <span>🚀</span> Save &amp; Create Shareable Link
+          </button>
+          <p class="text-[11px] text-center text-slate-400 mt-3">
+            Your custom birthday page is securely saved so anyone with the link can view it on any device.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: RECIPIENT COUNTDOWN (LOCKED STATE)                -->
+  <!-- ========================================================= -->
+  <section id="countdownView" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 text-center hidden">
+    <!-- Preview Mode Return Pill -->
+    <div id="countdownPreviewBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2 rounded-full flex items-center gap-3 text-xs font-semibold">
+      <span class="text-amber-300">Creator Test Mode</span>
+      <button id="btnExitCountdownPreview" type="button" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full text-white transition">
+        ← Back to Studio
+      </button>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto animate-pop">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold accent-text mb-6">
+        <span>✨</span> Something Magical is Counting Down
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4">
+        A Special Birthday Surprise is Waiting for <span id="cdRecipientName" class="accent-text">You</span>
+      </h1>
+
+      <p id="cdTargetDateText" class="text-slate-300 text-sm sm:text-base mb-10">
+        Unlocks automatically on your birthday at midnight
+      </p>
+
+      <!-- 4 Glassmorphism Countdown Tiles -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-10">
+        <div class="glass rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center">
+          <span id="cdDays" class="font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-300 mt-2 font-semibold">Days</span>
+        </div>
+        <div class="glass rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center">
+          <span id="cdHours" class="font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-300 mt-2 font-semibold">Hours</span>
+        </div>
+        <div class="glass rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center">
+          <span id="cdMinutes" class="font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-300 mt-2 font-semibold">Minutes</span>
+        </div>
+        <div class="glass rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center border border-amber-400/30">
+          <span id="cdSeconds" class="font-display text-4xl sm:text-5xl font-bold accent-text tabular-nums">00</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-300 mt-2 font-semibold">Seconds</span>
+        </div>
+      </div>
+
+      <div class="glass inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm text-slate-300">
+        <span>🔒</span> Photos, wishes &amp; birthday presents are safely locked until <strong class="text-white">00:00:00:00</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: RECIPIENT CELEBRATION (UNLOCKED STATE)            -->
+  <!-- ========================================================= -->
+  <section id="celebrationView" class="relative z-10 min-h-screen pb-24 hidden">
+    <!-- Preview Mode Return Pill -->
+    <div id="celebrationPreviewBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 glass-strong px-4 py-2 rounded-full flex items-center gap-3 text-xs font-semibold">
+      <span class="text-amber-300">Previewing Unlocked Page</span>
+      <button id="btnExitCelebrationPreview" type="button" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full text-white transition">
+        ← Back to Studio
+      </button>
+    </div>
+
+    <!-- Tap-to-Open Grand Reveal Overlay (Cleanly unlocks Web Audio API) -->
+    <div id="tapToOpenOverlay" class="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-xl flex flex-col items-center justify-center px-6 text-center hidden">
+      <div class="max-w-md w-full glass-strong rounded-3xl p-8 sm:p-10 animate-pop border border-white/20">
+        <div class="text-6xl mb-4 animate-bounce">🎂</div>
+        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-2">It's Finally Time!</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
+          Happy Birthday, <span id="overlayName" class="accent-text">Friend</span>!
+        </h2>
+        <p class="text-sm text-slate-300 mb-7">
+          Your countdown has reached zero. Tap below to open your birthday surprise with music &amp; fireworks!
+        </p>
+        <button id="btnOpenSurprise" type="button" class="accent-btn w-full py-4 rounded-2xl text-base font-bold flex items-center justify-center gap-2">
+          <span>✨</span> Tap to Open Your Birthday Surprise
+        </button>
+      </div>
+    </div>
+
+    <!-- Celebration Content Wrapper -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 space-y-16 sm:space-y-20">
+
+      <!-- 1. Hero Section -->
+      <header class="text-center max-w-3xl mx-auto animate-pop">
+        <div id="celAgeBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-bold accent-text mb-5">
+          <span>🎉</span> Celebrating You Today
+        </div>
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-5">
+          Happy Birthday, <span id="celName" class="accent-text">Friend</span>!
+        </h1>
+        <p id="celHeadline" class="text-lg sm:text-2xl text-slate-200 font-medium leading-relaxed mb-8">
+          Wishing you the brightest year ahead!
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="btnLaunchFireworks" type="button" class="accent-btn px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2">
+            <span>🎆</span> Launch Fireworks
+          </button>
+          <a href="#giftsSection" id="jumpToGiftsBtn" class="glass hover:bg-white/15 px-6 py-3 rounded-full text-sm font-semibold text-white transition">
+            🎁 Unwrap Presents
+          </a>
+        </div>
+      </header>
+
+      <!-- 2. Photo Memories Gallery -->
+      <section id="photosSection" class="hidden">
+        <div class="text-center mb-8">
+          <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Captured Moments</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Photo Memories</h2>
+        </div>
+        <div id="celPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 3. Interactive Presents Section -->
+      <section id="giftsSection" class="hidden">
+        <div class="text-center mb-8">
+          <p class="text-xs uppercase tracking-widest accent-text font-bold mb-1">Tap Each Box to Unwrap</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Your Birthday Presents</h2>
+        </div>
+        <div id="celGiftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 4. Heartfelt Letter & Wish Cards -->
+      <section id="wishesSection">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Personal Letter -->
+          <div id="celLetterCard" class="lg:col-span-7 glass rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="text-3xl mb-3">💌</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">A Birthday Note For You</h2>
+            <p id="celLetterBody" class="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-slate-400">With Love,</span>
+              <span id="celSenderName" class="font-display text-xl italic accent-text font-semibold"></span>
+            </div>
+          </div>
+
+          <!-- Wish Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h3 class="font-display text-xl font-bold text-white px-1">Birthday Wishes ✨</h3>
+            <div id="celWishesGrid" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive Mini Birthday Cake -->
+      <section class="glass rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto">
+        <p class="text-xs uppercase tracking-widest accent-text font-bold mb-2">Make a Wish!</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Blow Out Your Candles</h2>
+        <p id="cakePromptText" class="text-xs sm:text-sm text-slate-300 mb-6">Tap the candles below to blow them out</p>
+
+        <!-- Interactive SVG Cake -->
+        <div id="interactiveCake" class="inline-block cursor-pointer select-none group" role="button" tabindex="0" aria-label="Blow out birthday candles">
+          <svg viewBox="0 0 220 180" class="w-52 h-44 mx-auto drop-shadow-2xl transition-transform group-hover:scale-105">
+            <!-- Candles -->
+            <g id="cakeCandles">
+              <!-- Candle 1 -->
+              <rect x="68" y="48" width="10" height="34" rx="3" fill="#fde68a" />
+              <path class="candle-flame" d="M73 24 C78 33 80 40 73 45 C66 40 68 33 73 24 Z" fill="#f59e0b" />
+              <path class="candle-flame" d="M73 31 C76 36 76 41 73 44 C70 41 70 36 73 31 Z" fill="#fef08a" />
+              <!-- Candle 2 -->
+              <rect x="105" y="40" width="10" height="42" rx="3" fill="#fda4af" />
+              <path class="candle-flame" d="M110 16 C115 25 117 32 110 37 C103 32 105 25 110 16 Z" fill="#f59e0b" />
+              <path class="candle-flame" d="M110 23 C113 28 113 33 110 36 C107 33 107 28 110 23 Z" fill="#fef08a" />
+              <!-- Candle 3 -->
+              <rect x="142" y="48" width="10" height="34" rx="3" fill="#c4b5fd" />
+              <path class="candle-flame" d="M147 24 C152 33 154 40 147 45 C140 40 142 33 147 24 Z" fill="#f59e0b" />
+              <path class="candle-flame" d="M147 31 C150 36 150 41 147 44 C144 41 144 36 147 31 Z" fill="#fef08a" />
+            </g>
+            <!-- Cake Top Frosting -->
+            <rect x="42" y="80" width="136" height="24" rx="12" fill="#f472b6" />
+            <!-- Cake Body -->
+            <rect x="46" y="96" width="128" height="54" rx="10" fill="#fce7f3" />
+            <!-- Frosting Drips -->
+            <path d="M46 96 Q58 112 70 96 Q84 114 98 96 Q112 112 126 96 Q140 114 154 96 Q164 110 174 96 L174 88 L46 88 Z" fill="#f472b6" />
+            <!-- Cake Plate -->
+            <ellipse cx="110" cy="154" rx="84" ry="12" fill="#cbd5e1" opacity="0.85" />
+          </svg>
+        </div>
+
+        <div class="mt-4">
+          <button id="btnRelightCandles" type="button" class="hidden glass hover:bg-white/15 px-4 py-2 rounded-full text-xs font-semibold accent-text transition">
+            🔥 Relight Candles
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer CTA -->
+      <footer class="text-center pt-6">
+        <a id="createOwnLink" href="?" class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white transition">
+          <span>✨</span> Want to create a birthday surprise for someone else? Open Creator Studio
+        </a>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-[85] bg-slate-950/92 backdrop-blur-xl flex flex-col items-center justify-center p-4 hidden">
+    <button id="btnCloseLightbox" type="button" class="absolute top-5 right-5 glass w-11 h-11 rounded-full flex items-center justify-center text-white text-xl hover:bg-white/20 transition">
+      ✕
+    </button>
+    <img id="lightboxImg" src="" alt="Birthday memory" class="max-h-[78vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl border border-white/15" />
+    <p id="lightboxCaption" class="mt-4 text-sm sm:text-base text-slate-200 font-medium text-center max-w-xl"></p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC + FIREBASE FIRESTORE + WEB AUDIO API    -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. FIREBASE INITIALIZATION & AUTHENTICATION
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'birthday-surprise-studio';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          console.warn('Firebase config not found in environment.');
+          return false;
+        }
+        const firebaseConfig = typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // Authenticate FIRST before any Firestore operation
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        return true;
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        showToast('Could not connect to cloud storage. Preview mode still works!', 'error');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const defaultState = {
+      name: 'Maya',
+      dob: '',
+      sender: 'Alex',
+      showAge: true,
+      theme: 'midnight-gold',
+      headline: 'Wishing you a year filled with magic, laughter & unforgettable moments!',
+      letter: 'Happy Birthday! Thank you for bringing so much warmth, kindness, and joy into every room you walk into. May this new chapter bring you everything you have been dreaming of and more.',
+      wishes: [
+        'May all your wildest dreams come true this year ✨',
+        'Wishing you endless adventures, good health & laughter 🥂',
+        'Here is to another year of shining bright! 🌟'
+      ],
+      gifts: [
+        { emoji: '🎁', title: 'Dinner on Me!', message: 'Redeemable anytime for your favorite restaurant + dessert of your choice!' },
+        { emoji: '🎟️', title: 'Movie Night Pass', message: 'You pick the movie, I bring all the snacks and popcorn.' }
+      ],
+      photos: [], // { dataUrl, caption }
+      bgOpacity: 42,
+      bgSpeed: 'medium', // 'slow' | 'medium' | 'lively'
+      bgStyle: 'polaroid', // 'polaroid' | 'mosaic'
+      musicEnabled: true,
+      musicTone: 'musicbox'
+    };
+
+    let state = structuredClone(defaultState);
+    let countdownInterval = null;
+    let isPreviewMode = false;
+    let candlesBlown = false;
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const el = (id) => document.getElementById(id);
+
+    const creatorView = el('creatorView');
+    const countdownView = el('countdownView');
+    const celebrationView = el('celebrationView');
+    const loadingOverlay = el('loadingOverlay');
+    const loadingText = el('loadingText');
+    const floatingMusicBtn = el('floatingMusicBtn');
+
+    // =========================================================================
+    // 4. TOAST & LOADING HELPERS
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = el('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
+        : type === 'success'
+        ? 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100'
+        : 'border-white/20 bg-slate-900/90 text-white';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md text-xs sm:text-sm font-medium shadow-xl animate-pop ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 320);
+      }, 3600);
+    }
+
+    function setLoading(show, text = 'Loading...') {
+      loadingText.textContent = text;
+      loadingOverlay.classList.toggle('hidden', !show);
+    }
+
+    // =========================================================================
+    // 5. AMBIENT STARFIELD & BALLOONS
+    // =========================================================================
+    function createStarfield() {
+      const container = el('starfield');
+      container.innerHTML = '';
+      for (let i = 0; i < 45; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-dot';
+        const size = Math.random() * 2.5 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.animationDuration = `${2.5 + Math.random() * 4}s`;
+        star.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(star);
+      }
+    }
+
+    function startBalloons() {
+      const layer = el('balloonLayer');
+      layer.innerHTML = '';
+      const emojis = ['🎈', '✨', '🎊', '🎈', '🌟', '🎉'];
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        b.className = 'floating-balloon';
+        b.textContent = emojis[i % emojis.length];
+        b.style.left = `${Math.random() * 94 + 2}vw`;
+        b.style.fontSize = `${22 + Math.random() * 20}px`;
+        b.style.animationDuration = `${11 + Math.random() * 10}s`;
+        b.style.animationDelay = `${Math.random() * 8}s`;
+        layer.appendChild(b);
+      }
+    }
+
+    function stopBalloons() {
+      el('balloonLayer').innerHTML = '';
+    }
+
+    // =========================================================================
+    // 5B. STITCHED MULTI-PHOTO ANIMATED SCROLL-DOWN BACKGROUND RENDERER
+    // =========================================================================
+    const placeholderMemories = [
+      { emoji: '🎂', label: 'Sweet Memories' },
+      { emoji: '✨', label: 'Golden Moments' },
+      { emoji: '🎈', label: 'Celebration' },
+      { emoji: '📸', label: 'Your Photos Here' },
+      { emoji: '🎁', label: 'Special Day' },
+      { emoji: '🌟', label: 'Best Wishes' }
+    ];
+
+    function renderPhotoBackground(data = state) {
+      const lanesContainer = el('photoBgLanes');
+      if (!lanesContainer) return;
+
+      const opacity = (data.bgOpacity ?? 42) / 100;
+      lanesContainer.style.setProperty('--photo-bg-opacity', String(opacity));
+
+      const styleMode = data.bgStyle === 'mosaic' ? 'mosaic' : 'polaroid';
+      lanesContainer.classList.toggle('bg-style-polaroid', styleMode === 'polaroid');
+      lanesContainer.classList.toggle('bg-style-mosaic', styleMode === 'mosaic');
+
+      const speedBase = data.bgSpeed === 'slow' ? 54 : data.bgSpeed === 'lively' ? 22 : 36;
+      const laneSpeedMultipliers = [1.0, 1.28, 0.92, 1.18];
+      const laneDelays = [-4, -19, -11, -27];
+
+      const userPhotos = Array.isArray(data.photos) ? data.photos : [];
+      const hasPhotos = userPhotos.length > 0;
+
+      lanesContainer.innerHTML = '';
+
+      for (let laneIdx = 0; laneIdx < 4; laneIdx++) {
+        const lane = document.createElement('div');
+        lane.className = 'photo-lane';
+
+        const track = document.createElement('div');
+        track.className = 'photo-lane-track';
+        const duration = (speedBase * laneSpeedMultipliers[laneIdx]).toFixed(1);
+        track.style.animationDuration = `${duration}s`;
+        track.style.animationDelay = `${laneDelays[laneIdx]}s`;
+
+        // Build 6 items per half-track, then duplicate for seamless infinite downward scroll
+        const halfItems = [];
+        for (let i = 0; i < 6; i++) {
+          if (hasPhotos) {
+            // Staggered index so adjacent lanes show different photos
+            const photoIdx = (i + laneIdx * 2) % userPhotos.length;
+            halfItems.push({ type: 'photo', item: userPhotos[photoIdx] });
+          } else {
+            const phIdx = (i + laneIdx * 2) % placeholderMemories.length;
+            halfItems.push({ type: 'placeholder', item: placeholderMemories[phIdx] });
+          }
+        }
+
+        const fullItems = [...halfItems, ...halfItems];
+        fullItems.forEach((entry) => {
+          const tile = document.createElement('div');
+          tile.className = 'bg-photo-tile';
+          if (entry.type === 'photo') {
+            tile.innerHTML = `<img src="${entry.item.dataUrl}" alt="" loading="lazy" class="bg-photo-img" />`;
+          } else {
+            tile.innerHTML = `
+              <div class="bg-photo-placeholder">
+                <span class="text-3xl opacity-80">${entry.item.emoji}</span>
+                <span class="text-[11px] font-medium tracking-wide uppercase opacity-70">${entry.item.label}</span>
+              </div>
+            `;
+          }
+          track.appendChild(tile);
+        });
+
+        lane.appendChild(track);
+        lanesContainer.appendChild(lane);
+      }
+    }
+
+    // =========================================================================
+    // 6. SMART BIRTHDAY COUNTDOWN MATH
+    // =========================================================================
+    function computeBirthdayInfo(dobStr) {
+      if (!dobStr) return null;
+      const parts = dobStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      const [birthYear, birthMonth, birthDay] = parts;
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+
+      // Check if today IS their birthday
+      const isTodayBirthday =
+        now.getMonth() + 1 === birthMonth && now.getDate() === birthDay;
+
+      if (isTodayBirthday) {
+        return {
+          isBirthdayToday: true,
+          targetDate: now,
+          turningAge: Math.max(0, currentYear - birthYear)
+        };
+      }
+
+      // Otherwise calculate next upcoming birthday at 00:00:00 local time
+      let targetYear = currentYear;
+      let targetDate = new Date(targetYear, birthMonth - 1, birthDay, 0, 0, 0, 0);
+      if (targetDate.getTime() <= now.getTime()) {
+        targetYear = currentYear + 1;
+        targetDate = new Date(targetYear, birthMonth - 1, birthDay, 0, 0, 0, 0);
+      }
+
+      return {
+        isBirthdayToday: false,
+        targetDate,
+        turningAge: Math.max(0, targetYear - birthYear)
+      };
+    }
+
+    function updateDobPreview() {
+      const info = computeBirthdayInfo(state.dob);
+      const pillText = el('dobPreviewText');
+      if (!info) {
+        pillText.textContent = 'Enter a date of birth to calculate the next birthday countdown.';
+        return;
+      }
+      if (info.isBirthdayToday) {
+        pillText.innerHTML = `🎉 <strong class="text-emerald-300">Today is their birthday!</strong> Opening the link will unlock the celebration immediately (Turning ${info.turningAge}).`;
+      } else {
+        const formatted = info.targetDate.toLocaleDateString(undefined, {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+        pillText.innerHTML = `⏳ Next birthday: <strong class="text-white">${formatted}</strong> (Turning ${info.turningAge}).`;
+      }
+    }
+
+    // =========================================================================
+    // 7. WEB AUDIO API: PLEASANT POLYPHONIC "HAPPY BIRTHDAY" SYNTHESIZER
+    // =========================================================================
+    class BirthdayMusicPlayer {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timerIds = [];
+        this.tone = 'musicbox';
+
+        // Note frequencies (Hz)
+        const N = {
+          C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+          A4: 440.00, Bb4: 466.16, C5: 523.25
+        };
+
+        // Polyphonic arrangement of "Happy Birthday to You" in F Major
+        // [melodyFreq, chordArray, durationBeats]
+        this.score = [
+          [N.C4, [N.F3, N.A3], 0.75],
+          [N.C4, null, 0.25],
+          [N.D4, [N.F3, N.C4], 1.0],
+          [N.C4, [N.F3, N.A3], 1.0],
+          [N.F4, [N.F3, N.A3, N.C4], 1.0],
+          [N.E4, [N.C3, N.G3, N.C4], 2.0],
+
+          [N.C4, [N.C3, N.G3], 0.75],
+          [N.C4, null, 0.25],
+          [N.D4, [N.C3, N.G3], 1.0],
+          [N.C4, [N.C3, N.G3], 1.0],
+          [N.G4, [N.C3, N.G3, N.Bb3], 1.0],
+          [N.F4, [N.F3, N.A3, N.C4], 2.0],
+
+          [N.C4, [N.F3, N.A3], 0.75],
+          [N.C4, null, 0.25],
+          [N.C5, [N.F3, N.A3, N.C4], 1.0],
+          [N.A4, [N.F3, N.C4], 1.0],
+          [N.F4, [N.Bb3, N.D4], 1.0],
+          [N.E4, [N.Bb3, N.D4], 1.0],
+          [N.D4, [N.Bb3, N.D4], 1.5],
+
+          [N.Bb4, [N.Bb3, N.F4], 0.75],
+          [N.Bb4, null, 0.25],
+          [N.A4, [N.F3, N.C4], 1.0],
+          [N.F4, [N.F3, N.A3], 1.0],
+          [N.G4, [N.C3, N.G3, N.Bb3], 1.0],
+          [N.F4, [N.F3, N.A3, N.C4], 2.5]
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, startTime, duration, volume = 0.14, isChord = false) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const overtoneGain = this.ctx.createGain();
+
+        if (this.tone === 'piano') {
+          osc.type = 'triangle';
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 2, startTime);
+          overtoneGain.gain.setValueAtTime(0.18, startTime);
+        } else if (this.tone === 'chimes') {
+          osc.type = 'sine';
+          overtone.type = 'sine';
+          overtone.frequency.setValueAtTime(freq * 3, startTime);
+          overtoneGain.gain.setValueAtTime(0.12, startTime);
+        } else {
+          // Soft Music Box
+          osc.type = 'sine';
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, startTime);
+          overtoneGain.gain.setValueAtTime(0.08, startTime);
+        }
+
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        const peak = isChord ? volume * 0.32 : volume;
+        const attack = this.tone === 'piano' ? 0.025 : 0.015;
+        const release = Math.max(0.45, duration * 1.15);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peak, startTime + attack);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + release);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(startTime);
+        overtone.start(startTime);
+        osc.stop(startTime + release + 0.05);
+        overtone.stop(startTime + release + 0.05);
+      }
+
+      start(tone = 'musicbox', loop = true) {
+        this.stop();
+        this.tone = tone;
+        this.ensureContext();
+        this.isPlaying = true;
+        this.updateFloatingUI();
+        this.schedulePass(loop);
+      }
+
+      schedulePass(loop) {
+        if (!this.isPlaying) return;
+        const beatSec = 0.46;
+        let offset = 0.08;
+        const now = this.ctx.currentTime;
+
+        for (const [melody, chord, beats] of this.score) {
+          const dur = beats * beatSec;
+          this.playTone(melody, now + offset, dur, 0.16, false);
+          if (chord) {
+            for (const cFreq of chord) {
+              this.playTone(cFreq, now + offset, dur * 1.3, 0.14, true);
+            }
+          }
+          offset += dur;
+        }
+
+        if (loop) {
+          const id = setTimeout(() => {
+            if (this.isPlaying) this.schedulePass(true);
+          }, (offset + 0.8) * 1000);
+          this.timerIds.push(id);
+        } else {
+          const id = setTimeout(() => {
+            this.isPlaying = false;
+            this.updateFloatingUI();
+          }, (offset + 0.3) * 1000);
+          this.timerIds.push(id);
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        this.timerIds.forEach(clearTimeout);
+        this.timerIds = [];
+        this.updateFloatingUI();
+      }
+
+      toggle(tone) {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start(tone || this.tone, true);
+        }
+      }
+
+      updateFloatingUI() {
+        const icon = el('musicIcon');
+        const label = el('musicLabel');
+        if (!icon || !label) return;
+        if (this.isPlaying) {
+          icon.textContent = '🔊';
+          label.textContent = 'Pause Music';
+        } else {
+          icon.textContent = '🎵';
+          label.textContent = 'Play Music';
+        }
+      }
+    }
+
+    const musicPlayer = new BirthdayMusicPlayer();
+
+    // =========================================================================
+    // 8. HTML5 CANVAS FIREWORKS & CONFETTI ENGINE
+    // =========================================================================
+    const fxCanvas = el('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let fxRunning = false;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnBurst(x, y, count = 48, isConfetti = false) {
+      const palette = ['#fbbf24', '#fb7185', '#c084fc', '#34d399', '#38bdf8', '#fef08a', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = isConfetti ? (2 + Math.random() * 7) : (1.5 + Math.random() * 5.5);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (isConfetti ? 2.5 : 0),
+          size: isConfetti ? (4 + Math.random() * 5) : (2 + Math.random() * 2.5),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.015,
+          gravity: isConfetti ? 0.14 : 0.06,
+          isConfetti,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!fxRunning) {
+        fxRunning = true;
+        requestAnimationFrame(animateFx);
+      }
+    }
+
+    function launchFireworksShow() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      spawnBurst(w * 0.25, h * 0.32, 55, false);
+      setTimeout(() => spawnBurst(w * 0.75, h * 0.28, 55, false), 260);
+      setTimeout(() => spawnBurst(w * 0.5, h * 0.22, 70, true), 520);
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        p.rot += p.vRot;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        if (p.isConfetti) {
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        } else {
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateFx);
+      } else {
+        fxRunning = false;
+      }
+    }
+
+    // =========================================================================
+    // 9. IMAGE COMPRESSION FOR FIRESTORE (OFFSCREEN CANVAS)
+    // =========================================================================
+    function compressImage(file, maxWidth = 700, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 10. CREATOR STUDIO UI RENDERING & BINDINGS
+    // =========================================================================
+    function applyTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName || 'midnight-gold');
+      document.querySelectorAll('.theme-card').forEach((btn) => {
+        const active = btn.dataset.themeChoice === themeName;
+        btn.classList.toggle('border-amber-400', active);
+        btn.classList.toggle('bg-slate-900/80', active);
+        btn.classList.toggle('border-white/15', !active);
+      });
+    }
+
+    function renderCreatorWishes() {
+      const list = el('creatorWishesList');
+      el('wishCountLabel').textContent = `${state.wishes.length} wish${state.wishes.length === 1 ? '' : 'es'}`;
+      list.innerHTML = '';
+      state.wishes.forEach((wish, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm';
+        row.innerHTML = `
+          <span class="text-slate-200 flex-1">${escapeHtml(wish)}</span>
+          <button type="button" data-del-wish="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1">✕</button>
+        `;
+        list.appendChild(row);
+      });
+      list.querySelectorAll('[data-del-wish]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.wishes.splice(Number(btn.dataset.delWish), 1);
+          renderCreatorWishes();
+        });
+      });
+    }
+
+    function renderCreatorGifts() {
+      const list = el('creatorGiftsList');
+      el('giftCountLabel').textContent = `${state.gifts.length} gift${state.gifts.length === 1 ? '' : 's'}`;
+      list.innerHTML = '';
+      state.gifts.forEach((gift, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-start justify-between gap-2';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 font-semibold text-sm text-white">
+              <span>${gift.emoji}</span>
+              <span class="truncate">${escapeHtml(gift.title)}</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${escapeHtml(gift.message)}</p>
+          </div>
+          <button type="button" data-del-gift="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-1.5 py-0.5 shrink-0">✕</button>
+        `;
+        list.appendChild(card);
+      });
+      list.querySelectorAll('[data-del-gift]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.gifts.splice(Number(btn.dataset.delGift), 1);
+          renderCreatorGifts();
+        });
+      });
+    }
+
+    function renderCreatorPhotos() {
+      const list = el('creatorPhotosList');
+      el('photoStorageBadge').textContent = `${state.photos.length} / 8 photos`;
+      list.innerHTML = '';
+      state.photos.forEach((photo, idx) => {
+        const row = document.createElement('div');
+        row.className = 'bg-white/5 border border-white/10 rounded-xl p-2.5 flex items-center gap-3';
+        row.innerHTML = `
+          <img src="${photo.dataUrl}" alt="Memory ${idx + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-white/15" />
+          <input type="text" value="${escapeAttr(photo.caption || '')}" data-photo-cap="${idx}" placeholder="Add a caption..." class="flex-1 min-w-0 bg-slate-900/70 border border-white/15 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" data-photo-del="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-2 py-1">✕</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-photo-cap]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          state.photos[Number(inp.dataset.photoCap)].caption = inp.value;
+        });
+      });
+      list.querySelectorAll('[data-photo-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.photos.splice(Number(btn.dataset.photoDel), 1);
+          renderCreatorPhotos();
+          renderPhotoBackground(state);
+        });
+      });
+    }
+
+    function hydrateCreatorForm() {
+      el('inputName').value = state.name;
+      el('inputDob').value = state.dob;
+      el('inputSender').value = state.sender;
+      el('inputShowAge').checked = state.showAge;
+      el('inputHeadline').value = state.headline;
+      el('inputLetter').value = state.letter;
+      el('inputBgOpacity').value = state.bgOpacity ?? 42;
+      el('bgOpacityVal').textContent = `${state.bgOpacity ?? 42}%`;
+      el('inputBgSpeed').value = state.bgSpeed || 'medium';
+      el('inputBgStyle').value = state.bgStyle || 'polaroid';
+      el('inputMusicEnabled').checked = state.musicEnabled;
+      el('inputMusicTone').value = state.musicTone;
+      applyTheme(state.theme);
+      updateDobPreview();
+      renderCreatorWishes();
+      renderCreatorGifts();
+      renderCreatorPhotos();
+      renderPhotoBackground(state);
+    }
+
+    function bindCreatorEvents() {
+      el('inputName').addEventListener('input', (e) => (state.name = e.target.value));
+      el('inputDob').addEventListener('change', (e) => {
+        state.dob = e.target.value;
+        updateDobPreview();
+      });
+      el('inputSender').addEventListener('input', (e) => (state.sender = e.target.value));
+      el('inputShowAge').addEventListener('change', (e) => (state.showAge = e.target.checked));
+      el('inputHeadline').addEventListener('input', (e) => (state.headline = e.target.value));
+      el('inputLetter').addEventListener('input', (e) => (state.letter = e.target.value));
+      el('inputMusicEnabled').addEventListener('change', (e) => (state.musicEnabled = e.target.checked));
+      el('inputMusicTone').addEventListener('change', (e) => (state.musicTone = e.target.value));
+
+      // Background Customization Controls
+      el('inputBgOpacity').addEventListener('input', (e) => {
+        state.bgOpacity = Number(e.target.value);
+        el('bgOpacityVal').textContent = `${state.bgOpacity}%`;
+        el('photoBgLanes').style.setProperty('--photo-bg-opacity', String(state.bgOpacity / 100));
+      });
+      el('inputBgSpeed').addEventListener('change', (e) => {
+        state.bgSpeed = e.target.value;
+        renderPhotoBackground(state);
+      });
+      el('inputBgStyle').addEventListener('change', (e) => {
+        state.bgStyle = e.target.value;
+        renderPhotoBackground(state);
+      });
+
+      // Theme Picker
+      document.querySelectorAll('.theme-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.themeChoice;
+          applyTheme(state.theme);
+        });
+      });
+
+      // Add Wish
+      el('btnAddWish').addEventListener('click', () => {
+        const val = el('inputNewWish').value.trim();
+        if (!val) return;
+        state.wishes.push(val);
+        el('inputNewWish').value = '';
+        renderCreatorWishes();
+      });
+
+      // Add Gift
+      el('btnAddGift').addEventListener('click', () => {
+        const title = el('inputGiftTitle').value.trim();
+        const message = el('inputGiftMessage').value.trim();
+        const emoji = el('inputGiftEmoji').value;
+        if (!title || !message) {
+          showToast('Please enter both a gift title and surprise message.', 'error');
+          return;
+        }
+        state.gifts.push({ emoji, title, message });
+        el('inputGiftTitle').value = '';
+        el('inputGiftMessage').value = '';
+        renderCreatorGifts();
+      });
+
+      // Upload Photos
+      el('inputPhotos').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const remaining = 8 - state.photos.length;
+        if (remaining <= 0) {
+          showToast('Maximum of 8 photos reached.', 'error');
+          return;
+        }
+        const toProcess = files.slice(0, remaining);
+        setLoading(true, 'Optimizing photos...');
+        try {
+          for (const file of toProcess) {
+            const dataUrl = await compressImage(file, 640, 0.68);
+            state.photos.push({ dataUrl, caption: '' });
+          }
+          renderCreatorPhotos();
+          renderPhotoBackground(state);
+          showToast(`Added ${toProcess.length} photo${toProcess.length > 1 ? 's' : ''} to gallery & background!`, 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not process one of the images.', 'error');
+        } finally {
+          setLoading(false);
+          e.target.value = '';
+        }
+      });
+
+      // Test Music
+      el('btnTestMusic').addEventListener('click', () => {
+        if (musicPlayer.isPlaying) {
+          musicPlayer.stop();
+          el('btnTestMusic').textContent = '▶ Test';
+        } else {
+          musicPlayer.start(state.musicTone, false);
+          el('btnTestMusic').textContent = '⏹ Stop';
+        }
+      });
+
+      // Preview 5-Second Countdown
+      el('btnTest5Sec').addEventListener('click', () => {
+        musicPlayer.stop();
+        isPreviewMode = true;
+        const testTarget = new Date(Date.now() + 5500);
+        showCountdownView(state, testTarget, true);
+      });
+
+      // Preview Unlocked Page
+      el('btnPreviewUnlocked').addEventListener('click', () => {
+        musicPlayer.stop();
+        isPreviewMode = true;
+        showCelebrationView(state, true);
+      });
+
+      // Save to Firestore & Generate Shareable Link
+      el('btnSaveAndShare').addEventListener('click', saveToFirestore);
+
+      // Copy Link (iframe-safe execCommand)
+      el('btnCopyLink').addEventListener('click', () => {
+        const inp = el('shareUrlInput');
+        inp.select();
+        inp.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('Shareable link copied to clipboard!', 'success');
+        } catch {
+          showToast('Please copy the link from the text box.', 'info');
+        }
+      });
+
+      // Create Another
+      el('btnCreateNew').addEventListener('click', () => {
+        el('shareResultBanner').classList.add('hidden');
+        state = structuredClone(defaultState);
+        hydrateCreatorForm();
+        showToast('Started a fresh birthday surprise!', 'info');
+      });
+    }
+
+    // =========================================================================
+    // 11. FIRESTORE SAVE & LOAD
+    // =========================================================================
+    async function saveToFirestore() {
+      if (!state.name.trim()) {
+        showToast("Please enter the birthday person's name.", 'error');
+        el('inputName').focus();
+        return;
+      }
+      if (!state.dob) {
+        showToast('Please select their Date of Birth.', 'error');
+        el('inputDob').focus();
+        return;
+      }
+      if (!db || !currentUser) {
+        showToast('Cloud storage is unavailable right now.', 'error');
+        return;
+      }
+
+      setLoading(true, 'Saving your birthday surprise...');
+      try {
+        const payload = {
+          ...state,
+          name: state.name.trim(),
+          sender: state.sender.trim() || 'Someone Special',
+          createdAt: Date.now()
+        };
+
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'birthdays');
+        const docRef = await addDoc(colRef, payload);
+
+        const shareUrl = `${window.location.origin}${window.location.pathname}?id=${docRef.id}`;
+        el('shareUrlInput').value = shareUrl;
+        el('shareRecipientName').textContent = payload.name;
+        el('btnOpenLink').href = shareUrl;
+
+        const waText = encodeURIComponent(`🎉 I made a special birthday countdown surprise for you, ${payload.name}! Open it here: ${shareUrl}`);
+        el('btnShareWhatsApp').href = `https://wa.me/?text=${waText}`;
+
+        el('shareResultBanner').classList.remove('hidden');
+        el('shareResultBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Saved! Your shareable link is ready.', 'success');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        showToast('Failed to save. Try fewer photos if they are very large.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function loadFromFirestore(docId) {
+      if (!db || !currentUser) {
+        showToast('Unable to connect to load this surprise.', 'error');
+        showCreatorView();
+        return;
+      }
+      setLoading(true, 'Opening birthday surprise...');
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'birthdays', docId);
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) {
+          showToast('This birthday link was not found. Create a new one!', 'error');
+          showCreatorView();
+          return;
+        }
+        const data = snap.data();
+        state = { ...structuredClone(defaultState), ...data };
+        applyTheme(state.theme);
+
+        const bInfo = computeBirthdayInfo(state.dob);
+        if (!bInfo || bInfo.isBirthdayToday) {
+          showCelebrationView(state, false);
+        } else {
+          showCountdownView(state, bInfo.targetDate, false);
+        }
+      } catch (err) {
+        console.error('Firestore load error:', err);
+        showToast('Error loading birthday surprise.', 'error');
+        showCreatorView();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // 12. VIEW SWITCHING: CREATOR, COUNTDOWN, CELEBRATION
+    // =========================================================================
+    function showCreatorView() {
+      clearInterval(countdownInterval);
+      musicPlayer.stop();
+      stopBalloons();
+      floatingMusicBtn.classList.add('hidden');
+      countdownView.classList.add('hidden');
+      celebrationView.classList.add('hidden');
+      creatorView.classList.remove('hidden');
+      applyTheme(state.theme);
+      renderPhotoBackground(state);
+    }
+
+    function showCountdownView(data, targetDate, preview = false) {
+      clearInterval(countdownInterval);
+      musicPlayer.stop();
+      stopBalloons();
+      floatingMusicBtn.classList.add('hidden');
+      creatorView.classList.add('hidden');
+      celebrationView.classList.add('hidden');
+      countdownView.classList.remove('hidden');
+      el('countdownPreviewBar').classList.toggle('hidden', !preview);
+
+      applyTheme(data.theme);
+      renderPhotoBackground(data);
+      el('cdRecipientName').textContent = data.name || 'You';
+
+      if (preview) {
+        el('cdTargetDateText').textContent = 'Testing live 5-second countdown to automatic reveal...';
+      } else {
+        const formatted = targetDate.toLocaleDateString(undefined, {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+        el('cdTargetDateText').textContent = `Unlocks automatically on ${formatted} at 12:00 AM`;
+      }
+
+      const tick = () => {
+        const diff = targetDate.getTime() - Date.now();
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          el('cdDays').textContent = '00';
+          el('cdHours').textContent = '00';
+          el('cdMinutes').textContent = '00';
+          el('cdSeconds').textContent = '00';
+          // Automatic transition to celebration!
+          setTimeout(() => showCelebrationView(data, preview), 450);
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        el('cdDays').textContent = String(days).padStart(2, '0');
+        el('cdHours').textContent = String(hours).padStart(2, '0');
+        el('cdMinutes').textContent = String(minutes).padStart(2, '0');
+        el('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      };
+
+      tick();
+      countdownInterval = setInterval(tick, 250);
+    }
+
+    function showCelebrationView(data, preview = false) {
+      clearInterval(countdownInterval);
+      creatorView.classList.add('hidden');
+      countdownView.classList.add('hidden');
+      celebrationView.classList.remove('hidden');
+      el('celebrationPreviewBar').classList.toggle('hidden', !preview);
+
+      applyTheme(data.theme);
+      renderPhotoBackground(data);
+      startBalloons();
+      candlesBlown = false;
+      relightCandlesUI();
+
+      // Hero & Overlay
+      const name = data.name || 'Friend';
+      el('overlayName').textContent = name;
+      el('celName').textContent = name;
+      el('celHeadline').textContent = data.headline || 'Wishing you the brightest year ahead!';
+
+      const bInfo = computeBirthdayInfo(data.dob);
+      const ageBadge = el('celAgeBadge');
+      if (data.showAge && bInfo && bInfo.turningAge > 0) {
+        ageBadge.innerHTML = `<span>🎉</span> Happy ${ordinal(bInfo.turningAge)} Birthday!`;
+      } else {
+        ageBadge.innerHTML = `<span>🎉</span> Celebrating You Today`;
+      }
+
+      // Photos Gallery
+      const photosSec = el('photosSection');
+      const photosGrid = el('celPhotosGrid');
+      photosGrid.innerHTML = '';
+      if (data.photos && data.photos.length > 0) {
+        photosSec.classList.remove('hidden');
+        data.photos.forEach((p, i) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'glass rounded-2xl p-3 text-left group hover:scale-[1.02] transition overflow-hidden';
+          card.innerHTML = `
+            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-3">
+              <img src="${p.dataUrl}" alt="${escapeAttr(p.caption || 'Birthday memory')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 font-medium px-1">${escapeHtml(p.caption || `Memory #${i + 1}`)}</p>
+          `;
+          card.addEventListener('click', () => openLightbox(p.dataUrl, p.caption || ''));
+          photosGrid.appendChild(card);
+        });
+      } else {
+        photosSec.classList.add('hidden');
+      }
+
+      // Interactive Presents
+      const giftsSec = el('giftsSection');
+      const giftsGrid = el('celGiftsGrid');
+      giftsGrid.innerHTML = '';
+      if (data.gifts && data.gifts.length > 0) {
+        giftsSec.classList.remove('hidden');
+        el('jumpToGiftsBtn').classList.remove('hidden');
+        data.gifts.forEach((gift) => {
+          const box = document.createElement('div');
+          box.className = 'glass rounded-2xl p-6 text-center cursor-pointer gift-closed transition hover:bg-white/10 flex flex-col items-center justify-center min-h-[190px]';
+          box.innerHTML = `
+            <div class="text-5xl mb-3 transition-transform duration-300">${gift.emoji || '🎁'}</div>
+            <p class="font-display text-lg font-bold text-white mb-1">Tap to Unwrap</p>
+            <p class="text-xs accent-text font-semibold">A surprise awaits inside</p>
+          `;
+          let opened = false;
+          box.addEventListener('click', (ev) => {
+            if (opened) return;
+            opened = true;
+            box.classList.remove('gift-closed', 'cursor-pointer');
+            box.classList.add('border-amber-400/50', 'bg-white/10', 'animate-pop');
+            const rect = box.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, true);
+            box.innerHTML = `
+              <div class="text-3xl mb-2">${gift.emoji || '🎁'}</div>
+              <h3 class="font-display text-xl font-bold accent-text mb-2">${escapeHtml(gift.title)}</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(gift.message)}</p>
+            `;
+          });
+          giftsGrid.appendChild(box);
+        });
+      } else {
+        giftsSec.classList.add('hidden');
+        el('jumpToGiftsBtn').classList.add('hidden');
+      }
+
+      // Letter & Wishes
+      el('celLetterBody').textContent = data.letter || 'Wishing you a truly wonderful birthday!';
+      el('celSenderName').textContent = data.sender || 'Someone Special';
+
+      const wishesGrid = el('celWishesGrid');
+      wishesGrid.innerHTML = '';
+      (data.wishes || []).forEach((w) => {
+        const card = document.createElement('div');
+        card.className = 'glass rounded-2xl p-4 text-sm text-slate-200 leading-relaxed border-l-4 accent-border';
+        card.textContent = w;
+        wishesGrid.appendChild(card);
+      });
+
+      // Show Tap-to-Open Overlay to cleanly unlock Web Audio API & launch fireworks
+      el('tapToOpenOverlay').classList.remove('hidden');
+      floatingMusicBtn.classList.toggle('hidden', !data.musicEnabled);
+    }
+
+    // =========================================================================
+    // 13. CELEBRATION INTERACTIONS (OVERLAY, CAKE, LIGHTBOX, MUSIC)
+    // =========================================================================
+    el('btnOpenSurprise').addEventListener('click', () => {
+      el('tapToOpenOverlay').classList.add('hidden');
+      launchFireworksShow();
+      if (state.musicEnabled) {
+        musicPlayer.start(state.musicTone || 'musicbox', true);
+      }
+    });
+
+    el('btnLaunchFireworks').addEventListener('click', launchFireworksShow);
+
+    floatingMusicBtn.addEventListener('click', () => {
+      musicPlayer.toggle(state.musicTone || 'musicbox');
+    });
+
+    el('btnExitCountdownPreview').addEventListener('click', showCreatorView);
+    el('btnExitCelebrationPreview').addEventListener('click', showCreatorView);
+
+    // Interactive Cake
+    function relightCandlesUI() {
+      document.querySelectorAll('.candle-flame').forEach((f) => (f.style.display = 'block'));
+      el('cakePromptText').textContent = 'Tap the candles below to blow them out';
+      el('btnRelightCandles').classList.add('hidden');
+    }
+
+    el('interactiveCake').addEventListener('click', () => {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      document.querySelectorAll('.candle-flame').forEach((f) => (f.style.display = 'none'));
+      el('cakePromptText').textContent = '🎉 Yay! May your birthday wish come true!';
+      el('btnRelightCandles').classList.remove('hidden');
+      const rect = el('interactiveCake').getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + 40, 60, true);
+    });
+
+    el('btnRelightCandles').addEventListener('click', () => {
+      candlesBlown = false;
+      relightCandlesUI();
+    });
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      el('lightboxImg').src = src;
+      el('lightboxCaption').textContent = caption;
+      el('lightboxModal').classList.remove('hidden');
+    }
+    el('btnCloseLightbox').addEventListener('click', () => el('lightboxModal').classList.add('hidden'));
+    el('lightboxModal').addEventListener('click', (e) => {
+      if (e.target === el('lightboxModal')) el('lightboxModal').classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 14. UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+    function ordinal(n) {
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    // =========================================================================
+    // 15. BOOTSTRAP
+    // =========================================================================
+    async function boot() {
+      createStarfield();
+      bindCreatorEvents();
+
+      // Set a sensible default DOB (10 days from today, 24 years ago) so creator can test immediately
+      const d = new Date();
+      d.setDate(d.getDate() + 10);
+      const yyyy = d.getFullYear() - 24;
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      state.dob = `${yyyy}-${mm}-${dd}`;
+      hydrateCreatorForm();
+
+      await initFirebase();
+
+      const params = new URLSearchParams(window.location.search);
+      const sharedId = params.get('id');
+      if (sharedId) {
+        await loadFromFirestore(sharedId);
+      } else {
+        showCreatorView();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
